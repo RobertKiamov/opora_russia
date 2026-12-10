@@ -1,0 +1,1951 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ОПОРА — системы управления бизнесом под ваши процессы</title>
+<meta name="description" content="ОПОРА разрабатывает индивидуальные системы управления бизнесом: продажи, склад, финансы, аналитика, интеграции и автоматизация процессов.">
+<meta name="author" content="Киямов Роберт Ильфатович">
+<meta property="og:title" content="ОПОРА — бизнес, который видно целиком">
+<meta property="og:description" content="Продажи, склад, финансы и задачи в одной системе, которую мы разрабатываем под процессы вашей компании.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%236a4cff'/%3E%3C/svg%3E">
+
+<style>
+:root{
+ --ink:#0a0a0b;
+ --mut:#6b6b73;
+ --line:#e6e6ea;
+ --acc:#6a4cff;
+ --lil:#b8a9ff;
+ --gr:#efeff2;
+ --r:28px;
+ --d:"Unbounded","Arial Black",system-ui,sans-serif;
+ --e:cubic-bezier(.2,.8,.2,1);
+}
+
+*{box-sizing:border-box;margin:0}
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:84px;
+ -webkit-text-size-adjust:100%;
+}
+body{
+ font:500 17px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ background:#fff;
+ color:var(--ink);
+ overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{
+ outline:2px solid var(--acc);
+ outline-offset:3px;
+ border-radius:8px;
+}
+.w{max-width:1240px;margin:0 auto;padding:0 22px}
+.sec{padding:100px 0}
+
+h1,h2,h3{
+ font-family:var(--d);
+ font-weight:500;
+ text-transform:uppercase;
+ line-height:1.1;
+ letter-spacing:-.015em;
+ overflow-wrap:normal;
+ word-break:normal;
+ hyphens:none;
+}
+h2{font-size:clamp(25px,4.2vw,56px);max-width:15em}
+h3{font-size:clamp(14px,1.4vw,17px);line-height:1.3}
+.lead{
+ font-size:clamp(17px,1.8vw,21px);
+ color:var(--mut);
+ max-width:34em;
+ margin-top:22px;
+}
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ min-height:56px;
+ padding:0 30px;
+ border-radius:99px;
+ font:600 13px var(--d);
+ text-transform:uppercase;
+ letter-spacing:.03em;
+ border:1.5px solid transparent;
+ cursor:pointer;
+ transition:transform .25s var(--e),background .25s,color .25s;
+ text-align:center;
+}
+.btn:hover{transform:translateY(-3px)}
+.p{background:var(--acc);color:#fff}
+.p:hover{background:#fff;color:var(--ink)}
+.o{border-color:rgba(255,255,255,.5);color:#fff}
+.o:hover{background:#fff;color:var(--ink)}
+.k1{background:var(--ink);color:#fff}
+.k1:hover{background:var(--acc)}
+.pill{
+ display:inline-block;
+ font:600 11px var(--d);
+ text-transform:uppercase;
+ letter-spacing:.05em;
+ padding:8px 15px;
+ border:1.5px solid currentColor;
+ border-radius:99px;
+}
+
+/* HEADER */
+header{
+ position:fixed;
+ inset:0 0 auto;
+ z-index:60;
+ transition:background .3s;
+}
+header.s{
+ background:rgba(255,255,255,.93);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ box-shadow:0 1px 0 var(--line);
+}
+.hb{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ height:76px;
+ gap:16px;
+}
+.logo{
+ font:600 19px var(--d);
+ letter-spacing:.05em;
+ display:flex;
+ gap:10px;
+ align-items:center;
+ color:#fff;
+ flex:none;
+}
+.logo i{
+ width:28px;
+ height:28px;
+ border-radius:50%;
+ background:#fff;
+ position:relative;
+ flex:none;
+}
+.logo i:after{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border-radius:50%;
+ background:var(--acc);
+}
+nav ul{
+ display:flex;
+ gap:6px;
+ list-style:none;
+ padding:0;
+}
+nav a{
+ font-size:14px;
+ font-weight:700;
+ padding:9px 16px;
+ border:1.5px solid rgba(255,255,255,.35);
+ border-radius:99px;
+ display:block;
+ color:#fff;
+ transition:.2s;
+}
+nav a:hover{background:#fff;color:var(--ink)}
+header.s .logo{color:var(--ink)}
+header.s .logo i{background:var(--ink)}
+header.s nav a{border-color:var(--ink);color:var(--ink)}
+header.s nav a:hover{background:var(--ink);color:#fff}
+.hb .btn{min-height:44px;font-size:11px;padding:0 20px;white-space:nowrap}
+
+.bg{
+ display:none;
+ width:48px;
+ height:48px;
+ border:1.5px solid rgba(255,255,255,.5);
+ border-radius:50%;
+ background:transparent;
+ cursor:pointer;
+ position:relative;
+ flex:none;
+}
+.bg span,.bg:before,.bg:after{
+ content:"";
+ position:absolute;
+ left:14px;
+ right:14px;
+ height:2px;
+ background:#fff;
+ transition:.3s;
+}
+.bg:before{top:17px}
+.bg span{top:22px}
+.bg:after{top:27px}
+header.s .bg{border-color:var(--ink)}
+header.s .bg span,
+header.s .bg:before,
+header.s .bg:after{background:var(--ink)}
+.bg[aria-expanded=true]:before{top:22px;transform:rotate(45deg)}
+.bg[aria-expanded=true]:after{top:22px;transform:rotate(-45deg)}
+.bg[aria-expanded=true] span{opacity:0}
+
+/* HERO */
+.hero{
+ margin:10px;
+ border-radius:36px;
+ background:var(--ink);
+ color:#fff;
+ position:relative;
+ overflow:hidden;
+ padding:150px 0 80px;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/56px 56px,
+ linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/56px 56px;
+ -webkit-mask:radial-gradient(ellipse 70% 60% at 50% 25%,#000 20%,transparent 78%);
+ mask:radial-gradient(ellipse 70% 60% at 50% 25%,#000 20%,transparent 78%);
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ width:900px;
+ height:900px;
+ right:-300px;
+ top:-420px;
+ background:radial-gradient(circle,rgba(106,76,255,.55),transparent 62%);
+ pointer-events:none;
+}
+.hero .w{position:relative;z-index:2}
+
+.hl{
+ font:500 clamp(30px,7.4vw,104px)/1.02 var(--d);
+ text-transform:uppercase;
+ letter-spacing:-.03em;
+ margin:26px 0 0;
+ max-width:10.5em;
+}
+.hl span{
+ display:inline-block;
+ overflow:hidden;
+ vertical-align:top;
+ padding-bottom:.08em;
+ margin-right:.22em;
+}
+.hl b{
+ display:inline-block;
+ font-weight:500;
+ transform:translateY(110%);
+ animation:up 1s var(--e) forwards;
+ animation-delay:calc(var(--i)*.1s + .15s);
+}
+.hl em{font-style:normal;color:var(--lil)}
+@keyframes up{to{transform:none}}
+@keyframes fd{
+ from{opacity:0;transform:translateY(24px)}
+ to{opacity:1;transform:none}
+}
+.hero .lead{
+ color:#b9b9c2;
+ animation:fd .9s var(--e) .7s backwards;
+}
+.acts{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:34px;
+ animation:fd .9s var(--e) .85s backwards;
+}
+.stage{
+ position:relative;
+ margin-top:72px;
+ animation:fd 1.2s var(--e) 1s backwards;
+}
+.stage .app{
+ transform:perspective(1600px) rotateX(7deg);
+ transform-origin:50% 0;
+ box-shadow:0 60px 120px -30px rgba(106,76,255,.55);
+}
+.chip{
+ position:absolute;
+ z-index:3;
+ background:#fff;
+ color:var(--ink);
+ border-radius:20px;
+ padding:14px 18px;
+ font-size:14px;
+ font-weight:700;
+ box-shadow:0 20px 50px -10px rgba(0,0,0,.5);
+ display:flex;
+ gap:10px;
+ align-items:center;
+ animation:fl 6s ease-in-out infinite;
+}
+.chip small{
+ display:block;
+ font-weight:600;
+ color:var(--mut);
+ font-size:12px;
+}
+.chip.a{left:-18px;top:-34px}
+.chip.b{
+ right:-14px;
+ bottom:60px;
+ background:var(--acc);
+ color:#fff;
+ animation-delay:-3s;
+}
+.live{
+ width:10px;
+ height:10px;
+ border-radius:50%;
+ background:#2fd47a;
+ box-shadow:0 0 0 0 rgba(47,212,122,.6);
+ animation:pl 2s infinite;
+ flex:none;
+}
+@keyframes pl{
+ 70%{box-shadow:0 0 0 10px rgba(47,212,122,0)}
+ 100%{box-shadow:0 0 0 0 rgba(47,212,122,0)}
+}
+@keyframes fl{50%{transform:translateY(-10px)}}
+#tk{transition:opacity .3s}
+.mq{
+ overflow:hidden;
+ padding:34px 0 0;
+ white-space:nowrap;
+}
+.mq div{
+ display:inline-flex;
+ gap:34px;
+ animation:mq 38s linear infinite;
+ font:500 clamp(22px,3vw,38px) var(--d);
+ text-transform:uppercase;
+ color:#d8d8de;
+}
+.mq span{color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* DEMO APP */
+.app{
+ background:#fff;
+ color:var(--ink);
+ border-radius:var(--r);
+ overflow:hidden;
+ border:1.5px solid var(--ink);
+ text-align:left;
+ min-width:0;
+}
+.bar{
+ display:flex;
+ gap:7px;
+ align-items:center;
+ padding:13px 18px;
+ background:#141416;
+ color:#cfcfd6;
+ font-size:12.5px;
+}
+.bar b{
+ width:10px;
+ height:10px;
+ border-radius:50%;
+ background:#444;
+ flex:none;
+}
+.bar b:first-child{background:var(--acc)}
+.bar em{
+ margin-left:auto;
+ font-style:normal;
+}
+.ui{padding:20px;min-width:0}
+.kp{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+}
+.kc{
+ background:var(--gr);
+ border-radius:20px;
+ padding:18px;
+ min-width:0;
+ animation:fd .6s var(--e) backwards;
+ animation-delay:calc(var(--i)*70ms);
+}
+.kc:first-child{background:var(--ink);color:#fff}
+.kc small{opacity:.65;font-size:13px}
+.kc strong{
+ display:block;
+ font:500 clamp(17px,2.1vw,25px) var(--d);
+ margin:6px 0 4px;
+ letter-spacing:-.02em;
+ overflow-wrap:anywhere;
+}
+.kc span{font-size:13px;color:#4a2fd4;font-weight:700}
+.kc:first-child span{color:var(--lil)}
+.kc span.n{color:#b3341a}
+.kc:first-child span.n{color:#ff9d86}
+.pn{
+ display:grid;
+ grid-template-columns:1.2fr 1fr;
+ gap:12px;
+ margin-top:12px;
+}
+.bx{
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:18px;
+ min-width:0;
+}
+.bx h4{font-size:14px;margin-bottom:14px;font-weight:700}
+.ch{
+ display:flex;
+ align-items:flex-end;
+ gap:7px;
+ height:170px;
+}
+.ch i{
+ flex:1;
+ background:#ddd6ff;
+ border-radius:8px 8px 0 0;
+ min-width:0;
+ transform:scaleY(0);
+ transform-origin:bottom;
+ transition:transform .8s var(--e);
+ transition-delay:calc(var(--i)*45ms);
+}
+.ch i:nth-last-child(-n+3){background:var(--acc)}
+.ch.go i{transform:none}
+.tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:14px;
+ min-width:270px;
+}
+td,th{
+ text-align:left;
+ padding:10px 6px;
+ border-bottom:1px solid var(--line);
+ white-space:nowrap;
+}
+th{color:var(--mut);font-weight:600;font-size:12.5px}
+.st{
+ display:inline-block;
+ padding:3px 11px;
+ border-radius:99px;
+ font-size:12.5px;
+ background:#efebff;
+ color:#4a2fd4;
+ font-weight:700;
+}
+.st.w2{background:#f6ecd9;color:#8a5a00}
+.st.r{background:#f7e3df;color:#a3361c}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* CARDS */
+.gd{
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:14px;
+ margin-top:48px;
+}
+.bc{
+ grid-column:span 2;
+ border-radius:var(--r);
+ padding:32px;
+ background:var(--gr);
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+ min-height:240px;
+ position:relative;
+ overflow:hidden;
+ transition:transform .4s var(--e);
+ min-width:0;
+}
+.bc:hover{transform:translateY(-4px)}
+.bc:nth-child(3n+1){background:var(--acc);color:#fff}
+.bc:nth-child(3n){background:var(--ink);color:#fff}
+.bc p{opacity:.78;font-size:16px;position:relative}
+.bc h3{position:relative}
+.bc:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.22),transparent 60%);
+ opacity:0;
+ transition:opacity .3s;
+ pointer-events:none;
+}
+.bc:nth-child(3n+2):before{
+ background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),rgba(106,76,255,.2),transparent 60%);
+}
+.bc:hover:before{opacity:1}
+.w3{grid-column:span 3}
+.w4{grid-column:span 4}
+.bc ul{
+ list-style:none;
+ padding:0;
+ margin-top:auto;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ position:relative;
+}
+.bc li{
+ font-size:13.5px;
+ font-weight:600;
+ padding:6px 14px;
+ border:1.5px solid currentColor;
+ border-radius:99px;
+ opacity:.9;
+}
+.bc .pill{align-self:flex-start;font-size:10.5px}
+.quote{
+ margin-top:44px;
+ font:500 clamp(19px,2.8vw,34px)/1.25 var(--d);
+ text-transform:uppercase;
+ max-width:22em;
+}
+
+/* DARK PANELS */
+.pnl{
+ margin:10px;
+ border-radius:36px;
+ background:var(--ink);
+ color:#fff;
+ padding:90px 0;
+}
+.pnl .lead{color:#b9b9c2}
+.flow{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:48px 0 22px;
+ flex-wrap:wrap;
+}
+.flow span{
+ padding:15px 24px;
+ border-radius:99px;
+ border:1.5px solid #3a3a42;
+ font-weight:700;
+ transition:.4s var(--e);
+}
+.flow span.on{
+ background:var(--acc);
+ border-color:var(--acc);
+ transform:scale(1.07);
+}
+.flow em{color:var(--lil);font-style:normal;font-size:22px}
+.core{
+ border:1.5px solid #2c2c33;
+ border-radius:var(--r);
+ padding:34px;
+ display:grid;
+ grid-template-columns:1fr 2fr;
+ gap:30px;
+ align-items:center;
+ background:#111113;
+ min-width:0;
+}
+.core p.s{color:#9a9aa3;font-size:15px;margin-top:8px}
+.mods{display:flex;flex-wrap:wrap;gap:8px}
+.mods button{
+ font:600 14px Manrope,sans-serif;
+ padding:11px 18px;
+ border-radius:99px;
+ border:1.5px solid #fff;
+ background:transparent;
+ color:#fff;
+ cursor:pointer;
+ transition:.2s;
+ min-height:44px;
+}
+.mods button:hover,.mods button.on{
+ background:var(--acc);
+ border-color:var(--acc);
+}
+#mt{min-height:54px;margin-top:16px;color:#d5d5db;font-size:15.5px}
+.tabs{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ margin:36px -22px 16px;
+ padding:0 22px 4px;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+ font:600 14px Manrope,sans-serif;
+ padding:11px 22px;
+ border-radius:99px;
+ border:1.5px solid #fff;
+ background:transparent;
+ color:#fff;
+ cursor:pointer;
+ white-space:nowrap;
+ min-height:46px;
+ transition:.2s;
+ flex:none;
+}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink)}
+
+/* PROCESS */
+.steps{counter-reset:s;margin-top:44px}
+.step{
+ display:grid;
+ grid-template-columns:64px 1fr 1.4fr;
+ gap:20px;
+ padding:26px 28px;
+ border-radius:var(--r);
+ background:var(--gr);
+ margin-bottom:10px;
+ align-items:center;
+ transition:transform .3s var(--e);
+ min-width:0;
+}
+.step:hover{transform:translateX(6px)}
+.step:before{
+ counter-increment:s;
+ content:counter(s);
+ width:46px;
+ height:46px;
+ border-radius:50%;
+ background:var(--ink);
+ color:#fff;
+ display:grid;
+ place-items:center;
+ font:600 16px var(--d);
+}
+.step:nth-child(even){border:1.5px solid var(--ink);background:#fff}
+.step:nth-child(even):before{background:var(--acc)}
+.step p{color:var(--mut);min-width:0}
+.cmp{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+ margin-top:44px;
+}
+.cmp .bc{grid-column:auto;min-height:0}
+.cmp .bc:nth-child(1){background:var(--gr);color:var(--ink)}
+.cmp .bc:nth-child(2){background:var(--acc);color:#fff}
+.cmp ul{flex-direction:column;align-items:flex-start;margin-top:6px}
+.cmp li{border:0;padding:0;font-size:16px;opacity:1}
+.cmp li:before{content:"— "}
+.res{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+ margin-top:44px;
+}
+.res .bc{grid-column:auto;min-height:190px}
+
+details{
+ border-radius:22px;
+ background:var(--gr);
+ padding:22px 26px;
+ margin-bottom:10px;
+ transition:background .3s;
+}
+details[open]{background:var(--ink);color:#fff}
+summary{
+ cursor:pointer;
+ font-weight:700;
+ font-size:18px;
+ list-style:none;
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ min-height:32px;
+ align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary:after{
+ content:"+";
+ font-size:30px;
+ line-height:1;
+ color:var(--acc);
+ transition:transform .3s;
+ flex:none;
+}
+details[open] summary:after{transform:rotate(45deg);color:var(--lil)}
+details p{margin-top:12px;opacity:.8;max-width:44em}
+
+/* FINAL */
+.fin{
+ margin:10px;
+ border-radius:40px;
+ background:var(--acc);
+ color:#fff;
+ padding:90px 0;
+ position:relative;
+ overflow:hidden;
+}
+.fin:before{
+ content:"";
+ position:absolute;
+ width:700px;
+ height:700px;
+ left:-250px;
+ bottom:-400px;
+ border-radius:50%;
+ background:radial-gradient(circle at 30% 28%,#c9bcff,#5b3fe6 55%,#2a1a8a);
+}
+.fin .w{position:relative}
+.fin h2{font-size:clamp(23px,4vw,52px);max-width:16em}
+.fin .lead{color:#e6e0ff}
+.tel{
+ display:block;
+ margin-top:34px;
+ font:500 clamp(26px,5.4vw,70px)/1.1 var(--d);
+ letter-spacing:-.03em;
+ width:fit-content;
+ max-width:100%;
+ border-bottom:3px solid rgba(255,255,255,.4);
+ overflow-wrap:anywhere;
+}
+.tel:hover{border-color:#fff}
+.fin .p{background:var(--ink)}
+.fin .p:hover{background:#fff;color:var(--ink)}
+.cap{margin-top:18px;font-size:14px;color:#e6e0ff}
+
+/* FOOTER */
+footer{padding:46px 0 30px}
+.fg{
+ display:flex;
+ justify-content:space-between;
+ gap:30px;
+ flex-wrap:wrap;
+}
+footer .logo{color:var(--ink)}
+footer .logo i{background:var(--ink)}
+.cl{display:grid;gap:8px;font-weight:700}
+.cl a:hover{color:var(--acc)}
+.mb{display:none}
+.rv{
+ opacity:0;
+ transform:translateY(22px);
+ transition:opacity .8s var(--e),transform .8s var(--e);
+}
+.rv.in{opacity:1;transform:none}
+
+/* TABLET */
+@media(max-width:900px){
+ .sec{padding:64px 0}
+ .pnl{padding:60px 0;margin:8px;border-radius:28px}
+ .hero{margin:8px;border-radius:28px;padding:112px 0 54px}
+ .fin{margin:8px;border-radius:28px;padding:64px 0}
+
+ nav{
+  position:fixed;
+  inset:76px 0 auto;
+  background:#fff;
+  padding:8px 22px 26px;
+  transform:translateY(-130%);
+  transition:transform .4s var(--e);
+  visibility:hidden;
+  box-shadow:0 30px 40px -20px rgba(0,0,0,.15);
+  max-height:calc(100dvh - 76px);
+  overflow-y:auto;
+ }
+ nav.o{transform:none;visibility:visible}
+ nav ul{flex-direction:column;gap:8px}
+ header nav a{
+  padding:16px 22px;
+  font-size:17px;
+  border-color:var(--ink);
+  color:var(--ink);
+ }
+ .bg{display:block}
+ .hb>.btn{display:none}
+ .hero .btn{flex:1 1 100%}
+ .stage{margin-top:48px}
+ .stage .app{transform:none}
+ .chip{display:none}
+ .kp{grid-template-columns:1fr 1fr}
+ .pn,.cmp,.core{grid-template-columns:1fr}
+ .res{grid-template-columns:1fr 1fr}
+ .ui{padding:12px}
+ .core{padding:24px}
+ .gd{grid-template-columns:1fr}
+ .bc,.w3,.w4{grid-column:auto;padding:26px;min-height:0}
+ .gd.sl{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  margin:36px -22px 0;
+  padding:0 22px 10px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+ }
+ .gd.sl::-webkit-scrollbar{display:none}
+ .gd.sl .bc{
+  flex:0 0 84%;
+  scroll-snap-align:center;
+  min-height:330px;
+ }
+ .step{grid-template-columns:46px 1fr;padding:22px;gap:14px}
+ .step p{grid-column:1/-1}
+ .flow{flex-direction:column;align-items:stretch}
+ .flow em{transform:rotate(90deg);text-align:center}
+ .flow span{text-align:center}
+ .mb{
+  display:flex;
+  position:fixed;
+  left:10px;
+  right:10px;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  z-index:70;
+  gap:8px;
+  transform:translateY(160%);
+  transition:transform .5s var(--e);
+ }
+ .mb.on{transform:none}
+ .mb a{
+  min-height:58px;
+  box-shadow:0 14px 30px -8px rgba(0,0,0,.35);
+ }
+ .mb .p{flex:1}
+ .mb .k1{width:58px;padding:0;font-size:20px}
+ footer{padding-bottom:100px}
+}
+
+/* MOBILE */
+@media(max-width:700px){
+ html{scroll-padding-top:72px}
+ body{font-size:15px;line-height:1.55}
+ .w{padding-left:16px;padding-right:16px}
+
+ /* Header */
+ .hb{height:66px;gap:10px}
+ .logo{font-size:17px}
+ .logo i{width:27px;height:27px}
+ .bg{width:44px;height:44px}
+ nav{
+  top:66px;
+  inset-inline:0;
+  width:100%;
+  max-height:calc(100dvh - 66px);
+  padding:12px 16px 24px;
+ }
+ nav ul{gap:7px}
+ header nav a{
+  display:flex;
+  align-items:center;
+  min-height:52px;
+  padding:12px 18px;
+  border-radius:14px;
+  font-size:15px;
+ }
+
+ /* Hero */
+ .hero{
+  margin:6px;
+  padding:105px 0 38px;
+  border-radius:22px;
+ }
+ .hero .w{padding-left:16px;padding-right:16px}
+ .pill{
+  max-width:100%;
+  white-space:normal;
+  line-height:1.5;
+  font-size:10px;
+  padding:8px 12px;
+ }
+ .hl{
+  width:100%;
+  max-width:100%;
+  margin-top:26px;
+  font-size:clamp(30px,8.8vw,58px);
+  line-height:1.12;
+  letter-spacing:-.045em;
+  overflow:visible;
+ }
+ .hl span{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  margin-right:0;
+  padding-bottom:.06em;
+  overflow:visible;
+ }
+ .hl b{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+ }
+ .hl em{
+  display:block;
+  width:fit-content;
+  white-space:nowrap;
+ }
+ .mobile-break{display:block}
+ .hero .lead{
+  margin-top:22px;
+  font-size:15px;
+  line-height:1.65;
+ }
+
+ /* Buttons */
+ .acts{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  gap:10px;
+  margin-top:28px;
+ }
+ .acts .btn,.hero .btn{
+  display:flex;
+  width:100%;
+  min-width:0;
+  min-height:54px;
+  padding:12px 16px;
+  font-size:11px;
+  line-height:1.4;
+  white-space:normal;
+  text-align:center;
+ }
+
+ /* Demo */
+ .stage{margin-top:35px;width:100%}
+ .stage .app{
+  transform:none;
+  width:100%;
+  border-radius:16px;
+ }
+ .bar{
+  padding:10px 11px;
+  gap:5px;
+  font-size:10px;
+ }
+ .bar b{width:8px;height:8px;flex:0 0 8px}
+ .bar em{
+  font-size:9px;
+  text-align:right;
+  line-height:1.35;
+ }
+ .ui{padding:10px}
+ .kp{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+ }
+ .kc{
+  min-width:0;
+  padding:12px;
+  border-radius:13px;
+ }
+ .kc small{font-size:10px}
+ .kc strong{
+  font-size:clamp(13px,3.8vw,18px);
+  overflow-wrap:anywhere;
+ }
+ .kc span{font-size:11px}
+ .pn{grid-template-columns:minmax(0,1fr);gap:8px}
+ .bx{padding:12px;border-radius:14px}
+ .bx h4{font-size:13px}
+ .ch{height:110px}
+ .tw{overflow-x:auto}
+ table{min-width:270px;font-size:11px}
+ td,th{padding:8px 5px}
+ .st{font-size:10px;padding:3px 7px}
+
+ /* Sections */
+ .sec{padding:54px 0}
+ h2{
+  font-size:clamp(25px,7vw,38px);
+  line-height:1.16;
+  max-width:100%;
+ }
+ h3{font-size:16px}
+ .lead{font-size:15px;line-height:1.65;margin-top:16px}
+ .gd{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}
+ .bc,.w3,.w4{
+  grid-column:auto;
+  padding:22px;
+  min-height:0;
+  border-radius:20px;
+ }
+ .bc p{font-size:14px;line-height:1.6}
+ .bc li{font-size:12px;padding:6px 10px}
+ .quote{font-size:19px;line-height:1.35;margin-top:30px}
+
+ /* Dark sections */
+ .pnl{
+  padding:50px 0;
+  margin:6px;
+  border-radius:22px;
+ }
+ .flow{margin:28px 0 18px;gap:7px}
+ .flow span{
+  padding:12px 14px;
+  font-size:13px;
+ }
+ .core{grid-template-columns:minmax(0,1fr);padding:18px;gap:18px}
+ .mods{gap:7px}
+ .mods button{
+  font-size:12px;
+  padding:10px 12px;
+  min-height:42px;
+ }
+ #mt{font-size:14px;min-height:0}
+ .tabs{
+  margin:26px -16px 14px;
+  padding:0 16px 6px;
+ }
+ .tabs button{
+  font-size:12px;
+  padding:10px 15px;
+  min-height:44px;
+ }
+
+ /* Project cards */
+ .gd.sl{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  margin:28px -16px 0;
+  padding:0 16px 10px;
+  gap:10px;
+ }
+ .gd.sl .bc{
+  flex:0 0 88%;
+  min-height:280px;
+  scroll-snap-align:center;
+ }
+
+ /* Process */
+ .steps{margin-top:28px}
+ .step{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:12px;
+  padding:17px;
+  border-radius:18px;
+ }
+ .step:before{
+  width:38px;
+  height:38px;
+  font-size:13px;
+ }
+ .step h3{font-size:14px}
+ .step p{
+  grid-column:1/-1;
+  font-size:14px;
+  line-height:1.6;
+ }
+
+ /* Comparison and benefits */
+ .cmp{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}
+ .cmp .bc{padding:22px}
+ .cmp li{font-size:14px}
+ .res{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}
+ .res .bc{min-height:0}
+
+ /* FAQ */
+ details{padding:17px;border-radius:16px}
+ summary{font-size:14px;line-height:1.5;gap:12px}
+ summary:after{font-size:24px}
+ details p{font-size:14px;line-height:1.6}
+
+ /* Final section */
+ .fin{
+  margin:6px;
+  padding:50px 0;
+  border-radius:22px;
+ }
+ .fin h2{font-size:clamp(25px,7vw,38px)}
+ .tel{
+  font-size:clamp(22px,6.8vw,38px);
+  line-height:1.2;
+  overflow-wrap:anywhere;
+  width:fit-content;
+  max-width:100%;
+ }
+ .cap{font-size:13px;line-height:1.5}
+
+ /* Footer */
+ footer{padding:35px 0 110px}
+ .fg{flex-direction:column;gap:24px}
+ .cl{font-size:14px;overflow-wrap:anywhere}
+ .mb{
+  left:7px;
+  right:7px;
+  bottom:calc(7px + env(safe-area-inset-bottom,0px));
+ }
+ .mb a{min-height:54px}
+}
+
+/* SMALL PHONES */
+@media(max-width:380px){
+ .w{padding-left:13px;padding-right:13px}
+ .hero .w{padding-left:13px;padding-right:13px}
+ .hl{font-size:29px;letter-spacing:-.05em}
+ .kc{padding:10px}
+ .kc strong{font-size:13px}
+ .bc{padding:18px}
+ .mods button{font-size:11px;padding:9px 10px}
+ .tel{font-size:22px}
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{
+  transition:none!important;
+  animation:none!important;
+ }
+ .hl b{transform:none}
+ .rv{opacity:1;transform:none}
+ .ch i,.chip{transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<header id="hd">
+ <div class="w hb">
+  <a class="logo" href="#top" aria-label="На главную">
+   <i></i><span class="brand">ОПОРА</span>
+  </a>
+
+  <nav id="nav" aria-label="Основная навигация">
+   <ul>
+    <li><a href="#solutions">Решения</a></li>
+    <li><a href="#demo">Возможности</a></li>
+    <li><a href="#projects">Проекты</a></li>
+    <li><a href="#process">Процесс работы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+   </ul>
+  </nav>
+
+  <a class="btn p" data-tg href="https://t.me/robert_TRT" target="_blank" rel="noopener">Обсудить проект</a>
+  <button class="bg" id="bg" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+   <span></span>
+  </button>
+ </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+ <div class="w">
+  <span class="pill">Системы управления бизнесом</span>
+
+  <h1 class="hl" aria-label="Бизнес, который видно целиком">
+   <span><b style="--i:0">Бизнес,</b></span>
+   <span><b style="--i:1">который</b></span>
+   <span>
+    <b style="--i:2">видно <br class="mobile-break"><em>целиком</em></b>
+   </span>
+  </h1>
+
+  <p class="lead">
+   Продажи, склад, финансы и задачи в одной системе, которую мы пишем под процессы вашей компании. Без шаблонов и без подгонки бизнеса под программу.
+  </p>
+
+  <div class="acts">
+   <a class="btn p" data-tg href="https://t.me/robert_TRT" target="_blank" rel="noopener">Обсудить задачу</a>
+   <a class="btn o" href="#solutions">Посмотреть решения ↓</a>
+  </div>
+
+  <div class="stage">
+   <div class="chip a">
+    <i class="live"></i>
+    <div>
+     <span id="tk">Новая заявка</span>
+     <small>Демо: связь модулей</small>
+    </div>
+   </div>
+
+   <div class="chip b">✦ ИИ выделил 3 задачи из встречи</div>
+
+   <div class="app" aria-label="Пример интерфейса системы">
+    <div class="bar">
+     <b></b><b></b><b></b>
+     <em>Демонстрационный интерфейс · данные условные</em>
+    </div>
+    <div class="ui" id="heroUI"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="mq" aria-hidden="true">
+  <div id="mq"></div>
+ </div>
+</section>
+
+<section class="sec" id="problem">
+ <div class="w">
+  <h2 class="rv">Когда бизнес растёт, управлять им становится сложнее</h2>
+  <div class="gd" id="prob"></div>
+  <p class="quote rv">Проблема не всегда в людях. Часто проблема в системе, в которой им приходится работать.</p>
+ </div>
+</section>
+
+<section class="pnl" id="solutions">
+ <div class="w">
+  <h2 class="rv">Один цифровой контур для управления компанией</h2>
+  <p class="lead rv">Мы проектируем систему под процессы конкретного бизнеса. Главное в ней не набор модулей, а связь данных между ними.</p>
+
+  <div class="flow" id="flow" aria-label="Пример цепочки данных">
+   <span>Заказ</span><em>→</em>
+   <span>Продажа</span><em>→</em>
+   <span>Склад</span><em>→</em>
+   <span>Оплата</span><em>→</em>
+   <span>Финансовая аналитика</span>
+  </div>
+
+  <div class="core">
+   <div>
+    <h3>Единая система управления</h3>
+    <p class="s">Состав модулей определяется после изучения вашего бизнеса. Нажмите на модуль.</p>
+   </div>
+   <div>
+    <div class="mods" id="mods"></div>
+    <p id="mt" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w">
+  <h2 class="rv">Чем мы занимаемся</h2>
+  <div class="gd" id="dir"></div>
+ </div>
+</section>
+
+<section class="pnl" id="demo">
+ <div class="w">
+  <h2 class="rv">Как может выглядеть система</h2>
+  <p class="lead rv">Это пример интерфейса с условными данными. Реальная система собирается под ваши процессы.</p>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div class="app">
+   <div class="bar">
+    <b></b><b></b><b></b>
+    <em>Демо · не реальные данные клиента</em>
+   </div>
+   <div class="ui" id="demoUI" role="tabpanel" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="projects">
+ <div class="w">
+  <h2 class="rv">Решаем реальные задачи бизнеса</h2>
+  <p class="lead rv">Названия заказчиков не раскрываем. Показываем задачи и функциональность решений.</p>
+  <div class="gd sl" id="prj"></div>
+ </div>
+</section>
+
+<section class="sec" id="process" style="padding-top:20px">
+ <div class="w">
+  <h2 class="rv">От понимания процессов до работающей системы</h2>
+  <p class="lead rv">Разработка начинается с понимания процессов и архитектуры, а не с немедленного написания кода.</p>
+  <div class="steps" id="stp"></div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+ <div class="w">
+  <h2 class="rv">Не бизнес под программу. Программа под бизнес</h2>
+
+  <div class="cmp">
+   <div class="bc rv">
+    <h3>Готовые решения</h3>
+    <ul>
+     <li>Ограниченная логика</li>
+     <li>Лишние функции</li>
+     <li>Зависимость от возможностей платформы</li>
+     <li>Процессы приходится подстраивать под программу</li>
+    </ul>
+   </div>
+
+   <div class="bc rv">
+    <h3>Индивидуальная разработка</h3>
+    <ul>
+     <li>Архитектура под конкретные задачи</li>
+     <li>Только нужные модули</li>
+     <li>Согласованные процессы</li>
+     <li>Интеграции с используемыми инструментами</li>
+     <li>Возможность дальнейшего развития</li>
+    </ul>
+   </div>
+  </div>
+
+  <p class="lead rv">
+   Индивидуальная система не всегда лучше готовой. Она оправдана, когда существующие инструменты не покрывают реальные потребности. Если вам хватит готового решения, мы скажем об этом.
+  </p>
+
+  <h2 class="rv" style="margin-top:90px">Больше прозрачности. Больше контроля. Меньше хаоса</h2>
+
+  <div class="res">
+   <div class="bc rv">
+    <h3>Единая картина</h3>
+    <p>Видно, что происходит в компании.</p>
+   </div>
+   <div class="bc rv">
+    <h3>Меньше ручной работы</h3>
+    <p>Меньше повторяющихся действий.</p>
+   </div>
+   <div class="bc rv">
+    <h3>Прозрачные процессы</h3>
+    <p>Понятно, на каком этапе ключевые задачи.</p>
+   </div>
+   <div class="bc rv">
+    <h3>Решения на данных</h3>
+    <p>Опора на актуальные данные.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="w" style="max-width:880px">
+  <h2 class="rv" style="margin-bottom:34px">Частые вопросы</h2>
+  <div id="faq"></div>
+ </div>
+</section>
+
+<section class="fin" id="contact">
+ <div class="w">
+  <h2 class="rv">Возможно, вашему бизнесу нужна не ещё одна программа. А совершенно другой подход к управлению</h2>
+  <p class="lead rv">Расскажите, как устроена ваша компания. Разберём задачу и определим, какая система поможет сделать процессы прозрачнее и управляемее.</p>
+
+  <a class="tel" data-tel data-phone href="tel:+79503092238">+7 950 309-22-38</a>
+
+  <div class="acts" style="animation:none">
+   <a class="btn p" data-tg href="https://t.me/robert_TRT" target="_blank" rel="noopener">Обсудить мой проект</a>
+   <a class="btn o" data-tg-plain href="https://t.me/robert_TRT" target="_blank" rel="noopener">Telegram @robert_TRT</a>
+  </div>
+
+  <p class="cap">Без обязательств. Начнём с понимания вашей задачи.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="w fg">
+  <div>
+   <a class="logo" href="#top"><i></i><span class="brand">ОПОРА</span></a>
+   <p style="color:var(--mut);max-width:26em;margin-top:12px;font-size:15px">
+    Индивидуальные системы управления бизнесом, автоматизация процессов, интеграции и внедрение ИИ.
+   </p>
+  </div>
+
+  <div class="cl">
+   <a data-tg-plain href="https://t.me/robert_TRT" target="_blank" rel="noopener">Telegram: @robert_TRT</a>
+   <a data-tel data-phone href="tel:+79503092238">+7 950 309-22-38</a>
+   <a href="mailto:roobertkiamov@gmail.com">roobertkiamov@gmail.com</a>
+   <a href="#privacy" data-legal-open="privacy">Политика обработки персональных данных</a>
+   <a href="#terms" data-legal-open="terms">Пользовательское соглашение</a>
+  </div>
+ </div>
+</footer>
+
+<div class="mb" id="mb">
+ <a class="btn p" data-tg href="https://t.me/robert_TRT" target="_blank" rel="noopener">Написать в Telegram</a>
+ <a class="btn k1" data-tel href="tel:+79503092238" aria-label="Позвонить">☎</a>
+</div>
+
+<!-- ПОЛИТИКА -->
+<dialog class="legal" id="privacy">
+ <div class="legal-head">
+  <strong>Политика обработки персональных данных</strong>
+  <button type="button" class="legal-close" data-legal-close aria-label="Закрыть">×</button>
+ </div>
+ <div class="legal-body">
+  <h2>Политика обработки персональных данных</h2>
+  <p><strong>Оператор:</strong> Киямов Роберт Ильфатович, плательщик налога на профессиональный доход.</p>
+  <p><strong>Email:</strong> roobertkiamov@gmail.com</p>
+  <p><strong>Телефон:</strong> +7 950 309-22-38</p>
+
+  <h3>1. Общие положения</h3>
+  <p>Настоящая политика определяет порядок обработки и защиты персональных данных при использовании сайта ОПОРА. Оператор соблюдает требования Федерального закона № 152-ФЗ «О персональных данных» и иных применимых норм законодательства Российской Федерации.</p>
+
+  <h3>2. Какие данные могут обрабатываться</h3>
+  <ul>
+   <li>Имя и контактные данные, которые пользователь самостоятельно сообщает при обращении.</li>
+   <li>Номер телефона, адрес электронной почты, никнейм в мессенджере.</li>
+   <li>Содержание сообщения и сведения о компании, добровольно предоставленные пользователем.</li>
+   <li>Технические данные, которые могут передаваться серверу: IP-адрес, тип браузера и устройства, дата и время запроса, посещённые страницы и технические журналы.</li>
+  </ul>
+
+  <h3>3. Цели обработки</h3>
+  <ul>
+   <li>Ответ на обращения и запросы пользователей.</li>
+   <li>Обсуждение проектов и подготовка предложений.</li>
+   <li>Заключение и исполнение договоров.</li>
+   <li>Обеспечение безопасности и работоспособности сайта.</li>
+   <li>Исполнение обязанностей, установленных законодательством.</li>
+  </ul>
+
+  <h3>4. Порядок обработки</h3>
+  <p>Обработка может включать сбор, запись, систематизацию, хранение, уточнение, использование, блокирование и уничтожение данных. Оператор не продаёт персональные данные.</p>
+  <p>На сайте нет встроенной формы отправки заявок. При переходе в Telegram, звонке или отправке электронного письма пользователь самостоятельно выбирает канал связи. Соответствующие сторонние сервисы могут обрабатывать данные по собственным правилам.</p>
+
+  <h3>5. Сроки хранения</h3>
+  <p>Данные хранятся не дольше, чем это необходимо для достижения целей обработки, исполнения договоров и требований законодательства. После достижения целей данные удаляются или обезличиваются, если иное не предусмотрено законом.</p>
+
+  <h3>6. Права пользователя</h3>
+  <p>Пользователь вправе запросить сведения об обработке своих персональных данных, потребовать их уточнения, блокирования или уничтожения при наличии законных оснований, а также отозвать согласие в случаях, когда обработка основана на согласии.</p>
+
+  <h3>7. Обращения</h3>
+  <p>По вопросам обработки персональных данных можно обратиться по адресу: <a href="mailto:roobertkiamov@gmail.com">roobertkiamov@gmail.com</a>.</p>
+
+  <h3>8. Защита данных</h3>
+  <p>Оператор принимает разумные организационные и технические меры для защиты данных от неправомерного доступа, изменения, раскрытия, блокирования и уничтожения.</p>
+
+  <h3>9. Изменение политики</h3>
+  <p>Актуальная редакция политики размещается на сайте. Оператор вправе обновлять её при необходимости.</p>
+ </div>
+</dialog>
+
+<!-- ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ -->
+<dialog class="legal" id="terms">
+ <div class="legal-head">
+  <strong>Пользовательское соглашение</strong>
+  <button type="button" class="legal-close" data-legal-close aria-label="Закрыть">×</button>
+ </div>
+ <div class="legal-body">
+  <h2>Пользовательское соглашение</h2>
+  <p><strong>Оператор сайта:</strong> Киямов Роберт Ильфатович, плательщик НПД.</p>
+
+  <h3>1. Общие положения</h3>
+  <p>Сайт ОПОРА предоставляет информационные сведения об услугах по проектированию и разработке систем управления бизнесом, автоматизации процессов и интеграции программных решений.</p>
+
+  <h3>2. Информация об услугах</h3>
+  <p>Материалы сайта носят информационный характер и не являются публичной офертой, если прямо не указано иное. Конкретный состав работ, сроки, стоимость, порядок приёмки и сопровождения согласуются сторонами отдельно.</p>
+  <p>Интерфейсы и показатели демонстрационной системы являются условными и не относятся к реальным клиентам или финансовым результатам.</p>
+
+  <h3>3. Обращения</h3>
+  <p>Пользователь может связаться с оператором по телефону, электронной почте или через Telegram. Направление обращения само по себе не означает заключения договора.</p>
+
+  <h3>4. Интеллектуальные права</h3>
+  <p>Тексты, дизайн, графические элементы, программный код и другие материалы сайта охраняются законодательством об интеллектуальной собственности. Их копирование и коммерческое использование без согласия правообладателя не допускается, за исключением случаев, предусмотренных законом.</p>
+
+  <h3>5. Сторонние сервисы</h3>
+  <p>Сайт может содержать ссылки на сторонние ресурсы. Оператор не контролирует содержание, доступность и правила обработки данных на таких ресурсах.</p>
+
+  <h3>6. Ответственность</h3>
+  <p>Оператор стремится поддерживать актуальность и доступность сайта, но не гарантирует отсутствие технических ошибок и перерывов. Пользователь самостоятельно оценивает применимость опубликованной информации к своей ситуации.</p>
+
+  <h3>7. Контакты</h3>
+  <p>Email: <a href="mailto:roobertkiamov@gmail.com">roobertkiamov@gmail.com</a></p>
+  <p>Телефон: <a href="tel:+79503092238">+7 950 309-22-38</a></p>
+ </div>
+</dialog>
+
+<style>
+.legal{
+ width:min(900px,calc(100% - 20px));
+ max-height:88dvh;
+ border:0;
+ border-radius:20px;
+ padding:0;
+ background:#fff;
+ color:var(--ink);
+ box-shadow:0 30px 100px rgba(0,0,0,.35);
+}
+.legal::backdrop{
+ background:rgba(5,5,10,.75);
+ backdrop-filter:blur(5px);
+}
+.legal-head{
+ position:sticky;
+ top:0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:18px 22px;
+ background:#fff;
+ border-bottom:1px solid var(--line);
+ z-index:2;
+}
+.legal-head strong{
+ font:600 12px var(--d);
+ text-transform:uppercase;
+}
+.legal-close{
+ width:40px;
+ height:40px;
+ border:1px solid var(--line);
+ border-radius:50%;
+ background:#fff;
+ font-size:22px;
+ cursor:pointer;
+ flex:none;
+}
+.legal-body{
+ padding:24px;
+ overflow-y:auto;
+ overflow-wrap:anywhere;
+ font-size:14px;
+ line-height:1.7;
+}
+.legal-body h2{margin:0 0 20px;max-width:none}
+.legal-body h3{
+ font:700 16px Manrope,sans-serif;
+ text-transform:none;
+ letter-spacing:0;
+ margin:22px 0 8px;
+}
+.legal-body p,.legal-body ul{margin:8px 0 12px}
+.legal-body ul{padding-left:22px}
+.legal-body a{color:var(--acc);text-decoration:underline}
+@media(max-width:600px){
+ .legal{
+  width:calc(100% - 12px);
+  max-height:90dvh;
+  border-radius:16px;
+ }
+ .legal-head{padding:14px 16px}
+ .legal-head strong{font-size:10px}
+ .legal-body{padding:17px;font-size:13px}
+}
+</style>
+
+<script>
+const CONTACTS={
+ brand:"ОПОРА",
+ phone:"+79503092238",
+ phoneView:"+7 950 309-22-38",
+ telegram:"https://t.me/robert_TRT"
+};
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+
+$$('.brand').forEach(e=>e.textContent=CONTACTS.brand);
+
+const tgm=CONTACTS.telegram+'?text='+encodeURIComponent('Здравствуйте! Хочу обсудить проект.');
+
+$$('[data-tg]').forEach(a=>a.href=tgm);
+$$('[data-tg-plain]').forEach(a=>a.href=CONTACTS.telegram);
+$$('[data-tel]').forEach(a=>a.href='tel:'+CONTACTS.phone);
+$$('[data-phone]').forEach(a=>a.textContent=CONTACTS.phoneView);
+
+/* ДАННЫЕ БЛОКОВ */
+
+const P=[
+ ['Данные разбросаны','Продажи в CRM, склад в таблицах, финансы в другой программе.'],
+ ['Нет единой картины','Чтобы понять, что происходит в компании, приходится собирать информацию вручную.'],
+ ['Процессы зависят от людей','Важные задачи и договорённости могут теряться между сотрудниками.'],
+ ['Слишком много ручной работы','Одни и те же данные переносятся между системами по несколько раз.'],
+ ['Сложно масштабироваться','Чем больше компания, тем сложнее контролировать её прежним набором инструментов.']
+];
+
+const Dr=[
+ ['Разработка систем управления бизнесом','Создаём индивидуальные платформы, которые объединяют ключевые процессы компании.',['CRM','Заказы','Склад','Финансы','Закупки','Сотрудники','Аналитика','Права доступа']],
+ ['Автоматизация бизнес-процессов','Убираем повторяющиеся ручные действия и связываем разрозненные инструменты.',['Передача данных','Уведомления','Обработка заявок','Интеграции','Документооборот','Внутренние процессы']],
+ ['Интеграции и единая инфраструктура данных','Объединяем существующие системы в согласованную инфраструктуру. Возможность интеграции проверяем на аудите: она зависит от API и доступов.',['1С','CRM','Склад','Банк','Таблицы','Внешние API','Импорт и экспорт']],
+ ['Внедрение искусственного интеллекта','Используем ИИ там, где он помогает работать быстрее: под конкретную задачу, а не ради технологии.',['Обработка документов','Расшифровка встреч','Извлечение задач','Анализ обращений','Умный поиск','Помощники сотрудников']]
+];
+
+const Pj=[
+ ['Бухгалтерский аутсорсинг','Система управления бухгалтерской компанией','Организация работы компании, которая обслуживает более 150 клиентов.',['Клиенты в одном месте','Контроль задач','Рабочие процессы','Структура информации']],
+ ['Ремонт и сервис','CRM для ремонтной компании','Работа с заявками и заказами.',['Воронка продаж','Статусы заказов','Данные замеров','Менеджер → замерщик → монтажник']],
+ ['Производство','Управление мебельным производством','Операционная деятельность в одной системе.',['Финансы','Склад','CRM','Статусы заказов','Контроль процессов']],
+ ['E-commerce','Интернет-магазин одежды','Каталог и обработка заказов. За время работы оформлено более 500 заказов. Сейчас проект закрыт.',['Каталог','Заказы']],
+ ['ИИ','Автоматизация работы с совещаниями','Запись встречи превращается в текст, из него выделяются задачи, которые передаются в системы управления проектами и CRM.',['Расшифровка','Задачи','Передача в CRM']]
+];
+
+const S=[
+ ['Знакомство с бизнесом','Разбираемся, как устроена компания, какие задачи стоят перед собственником и где возникают сложности.'],
+ ['Технический аудит и архитектура','Изучаем существующие инструменты, интеграции и данные, проектируем архитектуру будущей системы.'],
+ ['Проектирование','Определяем структуру модулей, сценарии работы, роли пользователей и логику процессов.'],
+ ['Разработка','Создаём систему и постепенно реализуем согласованные функциональные блоки.'],
+ ['Интеграции и тестирование','Проверяем корректность данных, взаимодействие модулей и работу системы.'],
+ ['Внедрение и сопровождение','Помогаем перейти на новую систему и развиваем её по мере роста бизнеса.']
+];
+
+const F=[
+ ['Сколько стоит разработка системы?','Стоимость зависит от задач, архитектуры, количества модулей и интеграций. Сначала разбираемся в процессах, затем определяем объём работ и стоимость.'],
+ ['Сколько времени занимает разработка?','Сроки зависят от сложности системы. Проект разбивается на согласованные этапы.'],
+ ['Можно ли интегрировать 1С и другие программы?','Возможность интеграции зависит от API, доступов и технических ограничений конкретной системы. Это проверяется на этапе аудита.'],
+ ['Нужно ли отказываться от существующих программ?','Не обязательно. Во многих случаях можно сохранить используемые инструменты и связать их между собой.'],
+ ['Можно ли начать с одного модуля?','Да. Архитектуру можно спроектировать с учётом будущего развития и начать с наиболее важной части.'],
+ ['Можно ли внедрить искусственный интеллект?','Да, если для этого есть конкретная бизнес-задача и подходящий сценарий применения.'],
+ ['Как начать сотрудничество?','Достаточно рассказать о компании и задаче. Первый шаг — обсудить текущие процессы и понять, какое решение действительно нужно.']
+];
+
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+$('#prob').innerHTML=P.map((p,i)=>
+ `<div class="bc sp rv ${i<2?'w3':''}">
+  <h3>${p[0]}</h3><p>${p[1]}</p>
+ </div>`
+).join('');
+
+$('#dir').innerHTML=Dr.map(d=>
+ `<div class="bc w3 sp rv" style="min-height:340px">
+  <h3 style="font-size:clamp(15px,1.8vw,22px)">${d[0]}</h3>
+  <p>${d[1]}</p>${li(d[2])}
+ </div>`
+).join('');
+
+$('#prj').innerHTML=Pj.map((p,i)=>
+ `<div class="bc sp rv ${i===0?'w4':''}">
+  <span class="pill">${p[0]}</span>
+  <h3>${p[1]}</h3>
+  <p>${p[2]}</p>${li(p[3])}
+ </div>`
+).join('');
+
+$('#stp').innerHTML=S.map(s=>
+ `<div class="step rv"><h3>${s[0]}</h3><p>${s[1]}</p></div>`
+).join('');
+
+$('#faq').innerHTML=F.map(f=>
+ `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`
+).join('');
+
+/* БЕГУЩАЯ СТРОКА */
+
+const mw=['Продажи','Клиенты','Склад','Финансы','Закупки','Аналитика','Сотрудники','Интеграции','AI'].join('</span> <span>✦</span> <span>');
+
+$('#mq').innerHTML=('<span>'+mw+'</span> <span>✦</span> ').repeat(2)
+ .replace(/<span>/g,'<span style="color:inherit">')
+ .replace(/<span style="color:inherit">✦/g,'<span>✦');
+
+/* HEADER И МОБИЛЬНОЕ МЕНЮ */
+
+const hd=$('#hd');
+const nav=$('#nav');
+const bg=$('#bg');
+const mb=$('#mb');
+
+const upd=()=>{
+ hd.classList.toggle('s',scrollY>40||nav.classList.contains('o'));
+ mb.classList.toggle('on',scrollY>500);
+};
+
+addEventListener('scroll',upd,{passive:true});
+upd();
+
+bg.onclick=()=>{
+ const open=nav.classList.toggle('o');
+ bg.setAttribute('aria-expanded',open);
+ upd();
+};
+
+nav.onclick=e=>{
+ if(e.target.closest('a')){
+  nav.classList.remove('o');
+  bg.setAttribute('aria-expanded','false');
+  upd();
+ }
+};
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  nav.classList.remove('o');
+  bg.setAttribute('aria-expanded','false');
+  upd();
+ }
+});
+
+/* ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ */
+
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+   if(e.isIntersecting){
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+   }
+  });
+ },{threshold:.1});
+
+ $$('.rv').forEach((e,i)=>{
+  e.style.transitionDelay=(i%3)*80+'ms';
+  io.observe(e);
+ });
+}else{
+ $$('.rv').forEach(e=>e.classList.add('in'));
+}
+
+/* ПОДСВЕТКА КАРТОЧЕК */
+
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.sp');
+  if(c){
+   const r=c.getBoundingClientRect();
+   c.style.setProperty('--x',e.clientX-r.left+'px');
+   c.style.setProperty('--y',e.clientY-r.top+'px');
+  }
+ });
+}
+
+/* МОДУЛИ */
+
+const M={
+ 'Продажи':'Заявки, сделки и воронка. Заказ автоматически попадает на склад и в финансы.',
+ 'Клиенты':'Единая карточка клиента: история, договорённости, задолженность.',
+ 'Склад':'Остатки, перемещения, резервы. Списание связано с продажей.',
+ 'Финансы':'Оплаты, движение денег, дебиторская и кредиторская задолженность.',
+ 'Закупки':'Потребность, заказы поставщикам, приход на склад.',
+ 'Аналитика':'Управленческая отчётность из актуальных данных, без ручной сборки.',
+ 'Сотрудники':'Задачи, роли, права доступа и ответственность.',
+ 'Интеграции':'1С, банки, таблицы, внешние сервисы. Зависит от доступного API.',
+ 'AI-инструменты':'Обработка документов, расшифровка встреч, поиск по данным: там, где есть задача.'
+};
+
+Object.keys(M).forEach((k,i)=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.textContent=k;
+ b.onclick=()=>{
+  $$('#mods button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  $('#mt').textContent=M[k];
+ };
+ $('#mods').append(b);
+ if(!i)b.click();
+});
+
+/* АНИМАЦИЯ СВЯЗЕЙ */
+
+const fl=$$('#flow span');
+const tk=$('#tk');
+const ev=['Новая заявка','Резерв на складе','Счёт выставлен','Оплата получена','Отчёт обновлён'];
+let n=0;
+
+setInterval(()=>{
+ fl.forEach((x,i)=>x.classList.toggle('on',i===n%fl.length));
+ tk.style.opacity=0;
+ setTimeout(()=>{
+  tk.textContent=ev[n%ev.length];
+  tk.style.opacity=1;
+ },250);
+ n++;
+},1400);
+
+/* ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ */
+
+const D={
+'Обзор':{
+ k:[
+  ['Выручка за месяц','4,82 млн ₽','+8% к прошлому'],
+  ['Заказы','312','+24'],
+  ['Остатки','1 248 поз.','12 на исходе','n'],
+  ['Дебиторка','640 тыс. ₽','3 просрочено','n']
+ ],
+ c:'Продажи по месяцам',
+ b:[38,44,41,52,49,58,55,63,60,71,68,80],
+ h:['Заказ','Клиент','Сумма','Статус'],
+ r:[
+  ['№1042','Клиент А','86 400 ₽',['В работе','w2']],
+  ['№1041','Клиент Б','214 000 ₽',['Оплачен','']],
+  ['№1040','Клиент В','39 900 ₽',['Отгрузка','w2']],
+  ['№1039','Клиент Г','128 500 ₽',['Оплачен','']]
+ ]
+},
+'Продажи':{
+ k:[
+  ['Новые заявки','87','за неделю'],
+  ['В работе','34','сделки'],
+  ['Выиграно','21','за неделю'],
+  ['Средний чек','46 300 ₽','']
+ ],
+ c:'Заявки по неделям',
+ b:[30,42,36,50,47,61,58,74],
+ h:['Сделка','Менеджер','Сумма','Этап'],
+ r:[
+  ['Поставка ПВХ','Менеджер 1','312 000 ₽',['Договор','w2']],
+  ['Замер, кухня','Менеджер 2','95 000 ₽',['Замер','w2']],
+  ['Партия 200 шт.','Менеджер 1','540 000 ₽',['Оплата','']],
+  ['Сервис-контракт','Менеджер 3','72 000 ₽',['Новая','']]
+ ]
+},
+'Склад':{
+ k:[
+  ['Позиций','1 248',''],
+  ['Резерв','214','под заказы'],
+  ['Ниже минимума','12','нужна закупка','n'],
+  ['Расхождения','2','при инвентаризации','n']
+ ],
+ c:'Движение за 12 дней',
+ b:[55,48,62,40,58,66,45,52,70,60,49,64],
+ h:['Товар','Остаток','Мин.','Статус'],
+ r:[
+  ['Фурнитура A-12','340','100',['В норме','']],
+  ['Плита 18 мм','48','60',['Заказать','r']],
+  ['Кромка белая','120','80',['В норме','']],
+  ['Крепёж К-5','22','50',['Заказать','r']]
+ ]
+},
+'Финансы':{
+ k:[
+  ['Поступления','3,9 млн ₽','месяц'],
+  ['Расходы','2,7 млн ₽','месяц'],
+  ['Дебиторка','640 тыс. ₽','3 просрочено','n'],
+  ['Кредиторка','410 тыс. ₽','к оплате']
+ ],
+ c:'Движение денег',
+ b:[46,52,40,58,63,50,68,60,72,66,78,70],
+ h:['Документ','Контрагент','Сумма','Статус'],
+ r:[
+  ['Счёт 218','Клиент А','86 400 ₽',['Ожидает','w2']],
+  ['Счёт 217','Клиент Б','214 000 ₽',['Оплачен','']],
+  ['Счёт 211','Клиент Д','54 000 ₽',['Просрочен','r']],
+  ['Поставщик 9','Поставщик 1','120 000 ₽',['К оплате','w2']]
+ ]
+},
+'Закупки':{
+ k:[
+  ['Заказов поставщикам','9','активных'],
+  ['В пути','4','поставки'],
+  ['Ожидают','3','просрочка','n'],
+  ['Потребность','18 поз.','по минимумам']
+ ],
+ c:'Закупки по неделям',
+ b:[35,50,44,60,52,48,66,58],
+ h:['Заказ','Поставщик','Сумма','Статус'],
+ r:[
+  ['П-31','Поставщик 1','240 000 ₽',['В пути','w2']],
+  ['П-30','Поставщик 2','88 000 ₽',['Получен','']],
+  ['П-29','Поставщик 3','156 000 ₽',['Задержка','r']],
+  ['П-28','Поставщик 1','64 000 ₽',['Получен','']]
+ ]
+},
+'Аналитика':{
+ k:[
+  ['Валовая прибыль','1,4 млн ₽','месяц'],
+  ['Маржа','29%','по всем заказам'],
+  ['Топ-клиентов','5','дают 41% выручки'],
+  ['Оборот склада','18 дн.','средний']
+ ],
+ c:'Маржа по месяцам',
+ b:[24,26,25,28,27,30,29,31,28,30,32,29],
+ h:['Направление','Выручка','Маржа','Тренд'],
+ r:[
+  ['Направление 1','2,1 млн ₽','31%',['Растёт','']],
+  ['Направление 2','1,6 млн ₽','27%',['Стабильно','w2']],
+  ['Направление 3','0,9 млн ₽','22%',['Снижается','r']],
+  ['Направление 4','0,2 млн ₽','35%',['Растёт','']]
+ ]
+}
+};
+
+const R=(name,el)=>{
+ const d=D[name];
+ const mx=Math.max(...d.b);
+
+ el.innerHTML=`
+  <div class="kp">
+   ${d.k.map((k,i)=>`
+    <div class="kc" style="--i:${i}">
+     <small>${k[0]}</small>
+     <strong>${k[1]}</strong>
+     <span class="${k[3]||''}">${k[2]}</span>
+    </div>
+   `).join('')}
+  </div>
+
+  <div class="pn">
+   <div class="bx">
+    <h4>${d.c}</h4>
+    <div class="ch" role="img" aria-label="${d.c}">
+     ${d.b.map((v,i)=>`
+      <i style="height:${v/mx*100}%;--i:${i}"></i>
+     `).join('')}
+    </div>
+   </div>
+
+   <div class="bx">
+    <h4>Последние записи</h4>
+    <div class="tw">
+     <table>
+      <tr>${d.h.map(x=>`<th>${x}</th>`).join('')}</tr>
+      ${d.r.map(row=>`
+       <tr>
+        ${row.map(c=>Array.isArray(c)
+         ?`<td><span class="st ${c[1]}">${c[0]}</span></td>`
+         :`<td>${c}</td>`
+        ).join('')}
+       </tr>
+      `).join('')}
+     </table>
+    </div>
+   </div>
+  </div>
+
+  <p class="note">Условные демонстрационные данные.</p>
+ `;
+
+ const chart=el.querySelector('.ch');
+ if(chart)requestAnimationFrame(()=>chart.classList.add('go'));
+};
+
+R('Обзор',$('#heroUI'));
+
+Object.keys(D).forEach((name,i)=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.textContent=name;
+ b.setAttribute('role','tab');
+ b.setAttribute('aria-selected',!i);
+
+ b.onclick=()=>{
+  $$('#tabs button').forEach(x=>{
+   x.setAttribute('aria-selected',x===b);
+  });
+  R(name,$('#demoUI'));
+ };
+
+ $('#tabs').append(b);
+});
+
+R('Обзор',$('#demoUI'));
+
+/* ЮРИДИЧЕСКИЕ ОКНА */
+
+$$('[data-legal-open]').forEach(button=>{
+ button.addEventListener('click',e=>{
+  e.preventDefault();
+  const dialog=document.getElementById(button.dataset.legalOpen);
+  if(dialog&&typeof dialog.showModal==='function'){
+   dialog.showModal();
+  }
+ });
+});
+
+$$('[data-legal-close]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  button.closest('dialog').close();
+ });
+});
+
+$$('dialog.legal').forEach(dialog=>{
+ dialog.addEventListener('click',event=>{
+  if(event.target===dialog)dialog.close();
+ });
+});
+
+</script>
+</body>
+</html>
