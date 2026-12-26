@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# GPTBot — отдельный робот; настройки не влияют на OAI-SearchBot.
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://oporarussia.vercel.app/sitemap.xml
