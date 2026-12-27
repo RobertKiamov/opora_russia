@@ -366,5 +366,90 @@ Object.keys(D).forEach((n,i)=>{const b=document.createElement('button');b.textCo
 R('Обзор',$('#demoUI'));
 </script>
 <script src="/lead-events.js"></script>
-</body>
+<script>
+/* ОПОРА: рабочая форма заявки (Supabase -> CRM). Дизайн сайта не меняется. */
+(function(){
+if(window.__oporaForm)return;window.__oporaForm=1;
+var SB='https://gryzkiomxzteryaroizy.supabase.co';
+var PK='sb_publishable_TBRHSGWVOsh3edSUMKxRzQ_pejqPS17';
+var IST='padding:13px 15px;border-radius:12px;border:1px solid rgba(127,127,127,.45);background:transparent;color:inherit;font:inherit;width:100%;box-sizing:border-box';
+var OK='<div style="padding:26px 10px;text-align:center"><div style="font-size:40px">✅</div><b style="display:block;font-size:17px;margin:10px 0 6px">Спасибо! Заявка отправлена.</b><span style="opacity:.75;font-size:14px">Ответим в течение рабочего дня. Срочно — <a href="https://t.me/robert_TRT" target="_blank" rel="noopener">Telegram</a> или <a href="tel:+79503092238">+7 950 309-22-38</a>.</span></div>';
+var ERR='<p class="op-err" style="color:#e11d48;font-size:13px;margin:6px 0 0">Не получилось отправить. Напишите в <a href="https://t.me/robert_TRT" target="_blank" rel="noopener">Telegram</a> или позвоните.</p>';
+
+/* чиним битую ссылку https://teme/... */
+document.querySelectorAll('a[href^="https://teme"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('https://teme','https://t.me'))});
+
+function send(d){
+  return fetch(SB+'/rest/v1/site_leads',{method:'POST',headers:{apikey:PK,'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify({name:(d.name||'Заявка с сайта').slice(0,200),contact:(d.contact||'').slice(0,200),interest:d.interest==='sites'?'sites':'auto',message:(d.message||'').slice(0,2000)||null,page:location.pathname+location.search,hp:d.hp||''})
+  }).then(function(r){if(!r.ok)throw new Error(r.status);
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'lead_form_submit',lead_channel:'form',lead_page:location.pathname});
+  });
+}
+
+/* рабочая форма в блоке контактов — в стиле сайта */
+var myWrap=null;
+(function(){
+  if(document.getElementById('oporaLeadForm'))return;
+  var sec=document.getElementById('contact');
+  if(!sec){var tel=document.querySelector('a[href^="tel:"]');sec=tel?tel.closest('section'):null}
+  var host=sec?(sec.querySelector('.w')||sec):null;
+  var wrap=document.createElement('div');
+  wrap.style.cssText='max-width:520px;margin:28px auto 0;text-align:left';
+  wrap.innerHTML='<h3 style="margin:0 0 12px">Оставить заявку</h3>'
+  +'<form id="oporaLeadForm" style="display:grid;gap:10px">'
+  +'<input name="name" required maxlength="100" placeholder="Ваше имя" style="'+IST+'">'
+  +'<input name="contact" required minlength="5" maxlength="100" placeholder="Телефон или Telegram (@ник)" style="'+IST+'">'
+  +'<select name="interest" style="'+IST+'"><option value="auto">CRM / автоматизация бизнеса</option><option value="sites">Разработка сайта</option><option value="auto">Пока не знаю — нужна консультация</option></select>'
+  +'<textarea name="message" rows="3" maxlength="2000" placeholder="Коротко о задаче (необязательно)" style="'+IST+';resize:vertical"></textarea>'
+  +'<input name="hp" type="text" style="display:none" tabindex="-1" autocomplete="off">'
+  +'<button class="btn p" type="submit">Отправить заявку</button>'
+  +'<p class="cap" style="font-size:12px;opacity:.65;margin:0">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>'
+  +'</form><div class="op-ok" hidden>'+OK+'</div>';
+  if(host){host.appendChild(wrap)}else{var f=document.querySelector('footer');(f?f.parentNode:document.body).insertBefore(wrap,f||null)}
+  myWrap=wrap;
+  var form=wrap.querySelector('form');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var el=form.elements,b=form.querySelector('button'),old=b.textContent;
+    b.disabled=true;b.textContent='Отправляем…';
+    var err=form.querySelector('.op-err');if(err)err.remove();
+    send({name:el['name'].value.trim(),contact:el['contact'].value.trim(),interest:el['interest'].value,message:el['message'].value.trim(),hp:el['hp'].value})
+    .then(function(){form.hidden=true;wrap.querySelector('.op-ok').hidden=false})
+    .catch(function(){b.disabled=false;b.textContent=old;form.insertAdjacentHTML('beforeend',ERR)});
+  });
+})();
+
+/* старую форму (Zapier) перехватываем: выглядит так же, данные идут в CRM */
+function grab(btn){
+  var box=btn.closest('form')||btn.closest('div')||btn.parentNode;
+  var fields=box.querySelectorAll('input:not([type=hidden]):not([name=hp]),textarea');
+  var d={name:'',contact:'',message:''};
+  fields.forEach(function(i){
+    var k=((i.name||'')+' '+(i.id||'')+' '+(i.placeholder||'')).toLowerCase();
+    if(i.tagName==='TEXTAREA'){d.message=d.message||i.value.trim()}
+    else if(/тел|phone|tel|контакт|telegram|связ|whatsapp/.test(k)){d.contact=d.contact||i.value.trim()}
+    else if(/имя|name|как вас/.test(k)){d.name=d.name||i.value.trim()}
+  });
+  if(!d.name&&fields[0])d.name=fields[0].value.trim();
+  if(!d.contact&&fields[1])d.contact=fields[1].value.trim();
+  return {box:box,d:d};
+}
+function oldSubmit(btn){
+  var g=grab(btn);
+  if(g.d.contact.length<5){if(myWrap){myWrap.scrollIntoView({behavior:'smooth',block:'center'});var i=myWrap.querySelector('input[name=contact]');if(i)i.focus()}return}
+  var box=g.box,prev=box.innerHTML;
+  box.innerHTML='<div style="padding:20px;text-align:center;opacity:.7">Отправляем…</div>';
+  send(g.d).then(function(){box.innerHTML=OK}).catch(function(){box.innerHTML=prev;box.insertAdjacentHTML('beforeend',ERR)});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#submitForm');
+  if(b){e.preventDefault();e.stopPropagation();oldSubmit(b)}
+},true);
+document.addEventListener('submit',function(e){
+  var b=e.target&&e.target.querySelector&&e.target.querySelector('#submitForm');
+  if(b){e.preventDefault();e.stopPropagation();oldSubmit(b)}
+},true);
+})();
+</script></body>
 </html>
