@@ -4,7 +4,7 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-# GPTBot — отдельный робот; настройки не влияют на OAI-SearchBot.
+# GPTBot — отдельный робот; его настройки не влияют на доступ OAI-SearchBot к поиску.
 User-agent: GPTBot
 Disallow: /
 
