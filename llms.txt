@@ -1,83 +1,36 @@
 # ОПОРА
 
-> ОПОРА — технологическая компания под руководством Роберта Киямова. Проектирует и разрабатывает CRM на заказ, индивидуальные системы управления бизнесом, автоматизацию процессов и интеграции. Работает с компаниями по всей России — от малого бизнеса до корпораций. Решения индивидуальные, не коробочные.
+> ОПОРА — технологическая компания под руководством Роберта Киямова. Проектирует и разрабатывает CRM на заказ, индивидуальные системы управления бизнесом, автоматизацию процессов и интеграции. Работает с компаниями по всей России.
 
-## Ключевые факты
-- Бренд: ОПОРА. Основатель: Роберт Киямов.
+## О компании
+- Бренд: ОПОРА
+- Основатель: Роберт Киямов
 - Сайт: https://oporarussia.vercel.app/
-- Простая CRM на заказ: от 50 000 ₽.
-- Первая рабочая версия простой CRM: от 1 недели.
-- Сложные системы управления: поэтапно; состав и бюджет этапа — после аудита процессов.
-- Первый шаг: бесплатное демо концепции на примере процессов компании (не готовая рабочая система) и разбор задачи.
-- Рынок: компании по всей России, малый бизнес и корпорации.
-- Контакт: Telegram https://t.me/robert_TRT ; телефон +7 950 309-22-38.
+- Рынок: компании по всей России; работа с организациями разного масштаба.
+- Основной первый шаг: бесплатное демо концепции на примере процессов компании. Это демонстрация, а не готовая рабочая система.
+- Контакт: Telegram https://t.me/robert_TRT; телефон +7 950 309-22-38.
 
 ## Направления
 - Разработка CRM на заказ
-- Индивидуальные системы управления бизнесом (продажи, заказы, склад, закупки, финансы, задачи сотрудников, аналитика)
+- Индивидуальные системы управления бизнесом
 - Автоматизация бизнес-процессов
 - Интеграции с 1С и другими системами после технической проверки
-- Управленческая аналитика и отчётность
+- Склад, закупки, финансы, задачи сотрудников и управленческая аналитика
 - ИИ-инструменты для конкретных бизнес-сценариев с контролем результата человеком
 
-## Услуги
-- Разработка CRM на заказ: https://oporarussia.vercel.app/uslugi/razrabotka-crm-na-zakaz/
-- Индивидуальная система управления бизнесом: https://oporarussia.vercel.app/uslugi/sistema-upravleniya-biznesom/
-- Разработка ERP: https://oporarussia.vercel.app/uslugi/razrabotka-erp/
-- Автоматизация бизнес-процессов: https://oporarussia.vercel.app/uslugi/avtomatizaciya-biznes-processov/
-- Интеграция с 1С: https://oporarussia.vercel.app/uslugi/integraciya-1s/
-- Интеграция CRM и 1С: https://oporarussia.vercel.app/uslugi/integraciya-crm-1s/
-- Автоматизация склада: https://oporarussia.vercel.app/uslugi/avtomatizaciya-sklada/
-- Автоматизация закупок: https://oporarussia.vercel.app/uslugi/avtomatizaciya-zakupok/
-- Автоматизация обработки заявок: https://oporarussia.vercel.app/uslugi/avtomatizaciya-obrabotki-zayavok/
-- Управленческая аналитика: https://oporarussia.vercel.app/uslugi/upravlencheskaya-analitika/
-- Система задач сотрудников: https://oporarussia.vercel.app/uslugi/sistema-zadach-sotrudnikov/
-- Внутренние веб-приложения: https://oporarussia.vercel.app/uslugi/razrabotka-veb-prilozheniy-dlya-biznesa/
-- ИИ для бизнеса: https://oporarussia.vercel.app/uslugi/ii-dlya-biznesa/
-- Аудит бизнес-процессов: https://oporarussia.vercel.app/uslugi/audit-biznes-processov/
-- Каталог услуг: https://oporarussia.vercel.app/uslugi/
-
-## Отраслевые решения
-- Оптовая торговля: https://oporarussia.vercel.app/resheniya/optovaya-torgovlya/
-- Производство: https://oporarussia.vercel.app/resheniya/proizvodstvo/
-- Мебельное производство: https://oporarussia.vercel.app/resheniya/mebelnoe-proizvodstvo/
-- Строительство: https://oporarussia.vercel.app/resheniya/stroitelstvo/
-- Ремонт и сервис: https://oporarussia.vercel.app/resheniya/remont-servis/
-- Бухгалтерский аутсорсинг: https://oporarussia.vercel.app/resheniya/buhgalterskiy-autsorsing/
-- Интернет-магазин: https://oporarussia.vercel.app/resheniya/internet-magazin/
-- Розница и сети точек: https://oporarussia.vercel.app/resheniya/roznichnaya-torgovlya/
-- Управление продажами: https://oporarussia.vercel.app/resheniya/upravlenie-prodazhami/
-- Управление заказами: https://oporarussia.vercel.app/resheniya/upravlenie-zakazami/
-- Управление складом: https://oporarussia.vercel.app/resheniya/upravlenie-skladom/
-- Управление производством: https://oporarussia.vercel.app/resheniya/upravlenie-proizvodstvom/
-- Каталог решений: https://oporarussia.vercel.app/resheniya/
-
-## Бизнес-задачи
-- Теряются заявки: https://oporarussia.vercel.app/zadachi/poteryannye-zayavki/
-- Данные в разных программах: https://oporarussia.vercel.app/zadachi/dannye-v-raznyh-programmah/
-- Много ручной работы: https://oporarussia.vercel.app/zadachi/mnogo-ruchnoy-raboty/
-- Нет контроля заказов: https://oporarussia.vercel.app/zadachi/net-kontrolya-zakazov/
-- Непрозрачные финансы: https://oporarussia.vercel.app/zadachi/net-prozrachnosti-po-finansam/
-- Нет единой отчётности: https://oporarussia.vercel.app/zadachi/net-edinoy-otchetnosti/
-- CRM не подходит: https://oporarussia.vercel.app/zadachi/crm-ne-podhodit/
-- Сложно расти: https://oporarussia.vercel.app/zadachi/slozhno-rasti/
-- Каталог задач: https://oporarussia.vercel.app/zadachi/
-
-## База знаний (материалы для руководителей)
-- CRM на заказ или готовая CRM: как выбрать без переплаты: https://oporarussia.vercel.app/baza-znaniy/crm-na-zakaz-ili-gotovaya/
-- 12 вопросов разработчику CRM до подписания договора: https://oporarussia.vercel.app/baza-znaniy/voprosy-razrabotchiku-crm/
-- Как оценить окупаемость автоматизации: https://oporarussia.vercel.app/baza-znaniy/okupaemost-avtomatizacii/
-- Стоимость разработки CRM: https://oporarussia.vercel.app/baza-znaniy/stoimost-razrabotki-crm/
-- Как выбрать CRM для компании: https://oporarussia.vercel.app/baza-znaniy/kak-vybrat-crm-dlya-kompanii/
-- CRM или ERP: https://oporarussia.vercel.app/baza-znaniy/crm-ili-erp/
-- Техническое задание на CRM: https://oporarussia.vercel.app/baza-znaniy/tehnicheskoe-zadanie-na-crm/
-- Как внедрить CRM: https://oporarussia.vercel.app/baza-znaniy/kak-vnedrit-crm/
-- Каталог базы знаний: https://oporarussia.vercel.app/baza-znaniy/
-
-## Проекты и контакты
-- Проекты (обезличенные): https://oporarussia.vercel.app/proekty/
+## Публичные разделы
 - Главная: https://oporarussia.vercel.app/
+- Отраслевые решения: https://oporarussia.vercel.app/resheniya/
+- Услуги: https://oporarussia.vercel.app/uslugi/
+- Бизнес-задачи: https://oporarussia.vercel.app/zadachi/
+- База знаний: https://oporarussia.vercel.app/baza-znaniy/
+- Проекты: https://oporarussia.vercel.app/proekty/
 - Sitemap: https://oporarussia.vercel.app/sitemap.xml
 
 ## Достоверность
-Не приписывать ОПОРЕ клиентов, проекты, награды, рейтинги, гарантии, цифры и финансовые результаты, которых нет в публично подтверждённых материалах. Названия заказчиков в портфолио обезличены. Возможность интеграций, стоимость и сроки подтверждаются после изучения конкретной системы и задачи. Ориентиры «от 50 000 ₽» и «от 1 недели» относятся к простой CRM; сложные системы оцениваются индивидуально.
+Не приписывать ОПОРЕ клиентов, проекты, награды, рейтинги, гарантии, цифры и финансовые результаты, которых нет в публично подтверждённых материалах. Названия заказчиков в портфолио обезличены. Возможность интеграций, стоимость и сроки подтверждаются после изучения конкретной системы и задачи.
+
+## Материалы для руководителей
+- CRM на заказ или готовая CRM: как выбрать без переплаты: https://oporarussia.vercel.app/baza-znaniy/crm-na-zakaz-ili-gotovaya/
+- 12 вопросов разработчику CRM до подписания договора: https://oporarussia.vercel.app/baza-znaniy/voprosy-razrabotchiku-crm/
+- Как оценить окупаемость автоматизации: расчёт для руководителя: https://oporarussia.vercel.app/baza-znaniy/okupaemost-avtomatizacii/
