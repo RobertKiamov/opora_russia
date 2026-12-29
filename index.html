@@ -383,5 +383,44 @@ Object.keys(D).forEach((n,i)=>{const b=document.createElement('button');b.textCo
 R('Обзор',$('#demoUI'));
 </script>
 <script src="/lead-events.js"></script>
+<script>
+(function(){
+  var BOT='8951089122:AAHgrNSrb8lZtRx2D_HS2vssdtmtZ9qAjps';
+  var CHAT='2022562163';
+  var URL='https://api.telegram.org/bot'+BOT+'/sendMessage';
+
+  function send(payload){
+    return fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:CHAT,parse_mode:'HTML',text:payload})});
+  }
+
+  document.addEventListener('submit',function(ev){
+    var f=ev.target;if(!f||f.tagName!=='FORM')return;
+    var name=(f.name&&f.name.value)||'';
+    var contact=(f.contact&&f.contact.value)||'';
+    var company=(f.company&&f.company.value)||'';
+    var need=(f.need&&f.need.value)||'';
+    if(!name&&!contact)return;
+    var msg='<b>🟢 Новая заявка с сайта ОПОРА</b>\n\n'
+      +'<b>Имя:</b> '+(name||'—')+'\n'
+      +'<b>Контакт:</b> '+(contact||'—')+'\n'
+      +(company?'<b>Компания:</b> '+company+'\n':'')
+      +(need?'<b>Задача:</b> '+need+'\n':'')
+      +'\n<b>Страница:</b> '+location.href+'\n'
+      +'<b>Источник:</b> '+(document.referrer||'—');
+    send(msg).catch(function(){});
+  },true);
+
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a');
+    if(!a)return;
+    var h=a.getAttribute('href')||'';
+    var ch='';
+    if(h.indexOf('tel:')===0)ch='📞 Звонок';
+    else if(h.indexOf('t.me/')>-1)ch='✈️ Telegram';
+    if(ch){send('<b>'+ch+'</b>\nСтраница: '+location.href).catch(function(){});}
+  },true);
+})();
+</script>
 </body>
 </html>
