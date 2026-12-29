@@ -381,45 +381,125 @@ const R=(n,el)=>{const d=D[n],mx=Math.max(...d.b);el.innerHTML=`<div class="kp">
 R('Обзор',$('#heroUI'));
 Object.keys(D).forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('role','tab');b.setAttribute('aria-selected',!i);b.onclick=()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));R(n,$('#demoUI'))};$('#tabs').append(b)});
 R('Обзор',$('#demoUI'));
-</script>
-<script src="/lead-events.js"></script>
 <script>
 (function(){
-  var BOT='8951089122:AAHgrNSrb8lZtRx2D_HS2vssdtmtZ9qAjps';
-  var CHAT='2022562163';
-  var URL='https://api.telegram.org/bot'+BOT+'/sendMessage';
+'use strict';
+var BOT='8951089122:AAHgrNSrb8lZtRx2D_HS2vssdtmtZ9qAjps',CHAT='2022562163';
+var TG='https://api.telegram.org/bot'+BOT+'/sendMessage';
+function tg(t){return fetch(TG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CHAT,parse_mode:'HTML',text:t})}).catch(function(){})}
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var converted=false;try{converted=sessionStorage.getItem('opz_done')==='1'}catch(e){}
 
-  function send(payload){
-    return fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({chat_id:CHAT,parse_mode:'HTML',text:payload})});
-  }
+var st=document.createElement('style');
+st.textContent='.opz-wrap{position:fixed;right:18px;bottom:18px;z-index:9998;width:min(400px,calc(100vw - 24px));opacity:0;pointer-events:none;transform:translateY(24px) scale(.97);transition:.4s cubic-bezier(.2,.8,.2,1)}'
++'.opz-wrap.opz-on{opacity:1;pointer-events:auto;transform:none}'
++'.opz-card{position:relative;background:#fff;border:1px solid #e6e6ea;border-radius:24px;padding:26px 24px 16px;box-shadow:0 30px 80px rgba(10,10,11,.22);font-family:"Manrope",system-ui,sans-serif;color:#0a0a0b;text-align:left}'
++'.opz-x{position:absolute;top:12px;right:12px;width:30px;height:30px;border:0;border-radius:50%;background:#efeff2;color:#6b6b73;font-size:12px;opacity:.6;cursor:pointer}.opz-x:hover{opacity:1}'
++'.opz-tag{display:inline-block;background:#6a4cff;color:#fff;font:600 10px/1 "Unbounded",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:99px;margin-bottom:14px}'
++'.opz-title{font:600 19px/1.2 "Unbounded",sans-serif;margin:0 0 10px;letter-spacing:-.01em}'
++'.opz-text{font-size:14px;line-height:1.55;color:#6b6b73;margin:0 0 16px}'
++'.opz-form{display:grid;gap:10px}'
++'.opz-form input{width:100%;padding:14px 16px;border:1px solid #e6e6ea;border-radius:14px;font:500 15px "Manrope",sans-serif;color:#0a0a0b;background:#fff;outline:none}'
++'.opz-form input:focus{border-color:#6a4cff;box-shadow:0 0 0 3px rgba(106,76,255,.15)}'
++'.opz-btn{margin-top:2px;border:0;border-radius:99px;background:#6a4cff;color:#fff;font:600 12px "Unbounded",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:16px 20px;cursor:pointer;transition:transform .2s,background .2s}'
++'.opz-btn:hover{background:#5b3ff0;transform:translateY(-2px)}.opz-btn:disabled{opacity:.6;cursor:wait;transform:none}'
++'.opz-consent{font-size:11px;color:#9a9aa2;margin:2px 0 0}'
++'.opz-err{font-size:12px;color:#d33;font-weight:700;margin:4px 0 0}'
++'.opz-ok{text-align:center;padding:10px 0 6px}.opz-ok b{display:block;font:600 17px "Unbounded",sans-serif;margin-bottom:8px}.opz-ok p{font-size:13px;color:#6b6b73;margin:0}'
++'.opz-foot{text-align:center;margin-top:8px}'
++'.opz-no{border:0;background:none;font:600 11px "Manrope",sans-serif;color:#6b6b73;text-decoration:underline;opacity:.45;cursor:pointer;padding:6px}.opz-no:hover{opacity:.9}.opz-no.opz-hide{visibility:hidden}'
++'.opz-bubble{position:fixed;right:18px;bottom:18px;z-index:9997;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:99px;background:#6a4cff;color:#fff;font:600 12px "Unbounded",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:15px 20px;cursor:pointer;box-shadow:0 14px 36px rgba(106,76,255,.4);opacity:0;pointer-events:none;transform:translateY(120%);transition:.45s cubic-bezier(.2,.8,.2,1)}'
++'.opz-bubble.opz-on{opacity:1;pointer-events:auto;transform:none}'
++'.opz-bubble i{width:8px;height:8px;border-radius:50%;background:#aaff00;animation:opzpl 2s infinite}'
++'@keyframes opzpl{70%{box-shadow:0 0 0 8px rgba(170,255,0,0)}100%{box-shadow:0 0 0 0 rgba(170,255,0,0)}}'
++'@media(max-width:640px){.opz-wrap{right:12px;left:12px;bottom:12px;width:auto}.opz-bubble{right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}'
++'@media(prefers-reduced-motion:reduce){.opz-wrap,.opz-bubble{transition:none}}';
+document.head.appendChild(st);
 
-  document.addEventListener('submit',function(ev){
-    var f=ev.target;if(!f||f.tagName!=='FORM')return;
-    var name=(f.name&&f.name.value)||'';
-    var contact=(f.contact&&f.contact.value)||'';
-    var company=(f.company&&f.company.value)||'';
-    var need=(f.need&&f.need.value)||'';
-    if(!name&&!contact)return;
-    var msg='<b>🟢 Новая заявка с сайта ОПОРА</b>\n\n'
-      +'<b>Имя:</b> '+(name||'—')+'\n'
-      +'<b>Контакт:</b> '+(contact||'—')+'\n'
-      +(company?'<b>Компания:</b> '+company+'\n':'')
-      +(need?'<b>Задача:</b> '+need+'\n':'')
-      +'\n<b>Страница:</b> '+location.href+'\n'
-      +'<b>Источник:</b> '+(document.referrer||'—');
-    send(msg).catch(function(){});
-  },true);
+var wrap=document.createElement('div');wrap.className='opz-wrap';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','Предложение');
+wrap.innerHTML='<div class="opz-card">'
++'<button class="opz-x" type="button" aria-label="Закрыть">✕</button>'
++'<span class="opz-tag"></span>'
++'<h3 class="opz-title"></h3>'
++'<p class="opz-text"></p>'
++'<form class="opz-form" data-opz-form novalidate>'
++'<input name="name" maxlength="120" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="name">'
++'<input name="contact" maxlength="160" placeholder="Телефон или Telegram" aria-label="Телефон или Telegram" autocomplete="tel">'
++'<button class="opz-btn" type="submit"><span class="opz-btn-label"></span></button>'
++'<p class="opz-consent">Отправляя форму, вы соглашаетесь на обработку персональных данных.</p>'
++'<p class="opz-err" hidden></p>'
++'</form>'
++'<div class="opz-ok" hidden><b>Спасибо! Заявка отправлена.</b><p>Свяжемся с вами в ближайшее время.</p></div>'
++'<div class="opz-foot"><button class="opz-no opz-hide" type="button">не сейчас</button></div>'
++'</div>';
+document.body.appendChild(wrap);
 
-  document.addEventListener('click',function(e){
-    var a=e.target&&e.target.closest&&e.target.closest('a');
-    if(!a)return;
-    var h=a.getAttribute('href')||'';
-    var ch='';
-    if(h.indexOf('tel:')===0)ch='📞 Звонок';
-    else if(h.indexOf('t.me/')>-1)ch='✈️ Telegram';
-    if(ch){send('<b>'+ch+'</b>\nСтраница: '+location.href).catch(function(){});}
-  },true);
+var bubble=document.createElement('button');bubble.type='button';bubble.className='opz-bubble';bubble.innerHTML='<i></i>Бесплатное демо';document.body.appendChild(bubble);
+
+var OFFERS=[
+{tag:'Бесплатно',title:'Бесплатное демо системы',text:'Покажем, как ваши процессы выглядят в одной системе: заявки, заказы, склад, деньги. 15 минут, без обязательств.',cta:'Получить демо'},
+{tag:'Лично',title:'Встреча с основателем',text:'Роберт Киямов лично разберёт вашу задачу и предложит план первого этапа. 15 минут, удобно в мессенджере или по телефону.',cta:'Записаться на встречу'},
+{tag:'Консультация',title:'Консультация по автоматизации',text:'Подскажем, какой участок автоматизировать первым и какой эффект это даст в рублях.',cta:'Получить консультацию'},
+{tag:'Бонус',title:'Аудит одного процесса — в подарок',text:'Разберём один ваш процесс бесплатно и покажем, где теряются время и деньги.',cta:'Получить аудит'}
+];
+var idx=0,shown=0,visible=false,T={};
+var q=function(s){return wrap.querySelector(s)};
+function fill(o){q('.opz-tag').textContent=o.tag;q('.opz-title').textContent=o.title;q('.opz-text').textContent=o.text;q('.opz-btn-label').textContent=o.cta}
+function show(){
+ if(converted||visible||shown>=OFFERS.length)return;
+ var o=OFFERS[idx%OFFERS.length];idx++;shown++;
+ fill(o);q('.opz-no').classList.add('opz-hide');q('.opz-err').hidden=true;
+ q('.opz-form').hidden=false;q('.opz-ok').hidden=true;q('.opz-foot').style.display='';
+ wrap.classList.add('opz-on');bubble.classList.remove('opz-on');visible=true;
+ clearTimeout(T.no);T.no=setTimeout(function(){q('.opz-no').classList.remove('opz-hide')},2500);
+ setTimeout(function(){var i=q('input[name="name"]');if(i&&visible)i.focus()},250);
+}
+function hide(){wrap.classList.remove('opz-on');visible=false;if(!converted)bubble.classList.add('opz-on')}
+function dismiss(){hide();clearTimeout(T.next);T.next=setTimeout(show,25000)}
+q('.opz-x').addEventListener('click',dismiss);
+q('.opz-no').addEventListener('click',dismiss);
+bubble.addEventListener('click',function(){bubble.classList.remove('opz-on');show()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&visible)dismiss()});
+T.first=setTimeout(show,12000);
+var MS=[0.45,0.75],mi=0;
+addEventListener('scroll',function(){if(converted)return;var max=document.body.scrollHeight-innerHeight;if(max<=0)return;var p=scrollY/max;if(mi<MS.length&&p>=MS[mi]){mi++;show()}},{passive:true});
+document.addEventListener('mouseout',function(e){if(converted)return;if(!e.relatedTarget&&e.clientY<8)show()});
+setTimeout(function(){if(!converted&&!visible)bubble.classList.add('opz-on')},30000);
+
+document.addEventListener('submit',function(ev){
+ var f=ev.target;if(!f||f.tagName!=='FORM')return;
+ var el=f.elements;
+ var name=el['name']?el['name'].value.trim():'';
+ var contact=el['contact']?el['contact'].value.trim():'';
+ var company=el['company']?el['company'].value.trim():'';
+ var need=el['need']?el['need'].value.trim():'';
+ if(f.hasAttribute('data-opz-form')){
+  ev.preventDefault();
+  var err=q('.opz-err');err.hidden=true;
+  if(!name){q('input[name="name"]').focus();return}
+  if(contact.length<5){q('input[name="contact"]').focus();return}
+  var cur=OFFERS[(idx-1+OFFERS.length)%OFFERS.length];
+  var btn=f.querySelector('.opz-btn');btn.disabled=true;
+  tg('🟣 <b>Заявка из всплывающего окна</b>\n<b>Оффер:</b> '+esc(cur.title)+'\n<b>Имя:</b> '+esc(name)+'\n<b>Контакт:</b> '+esc(contact)+'\n<b>Страница:</b> '+esc(location.href))
+  .then(function(){
+   converted=true;try{sessionStorage.setItem('opz_done','1')}catch(e){}
+   f.hidden=true;q('.opz-ok').hidden=false;q('.opz-foot').style.display='none';
+   clearTimeout(T.next);bubble.classList.remove('opz-on');
+  })
+  .catch(function(){btn.disabled=false;err.textContent='Не получилось отправить. Напишите в Telegram или позвоните.';err.hidden=false});
+  return;
+ }
+ if(!name&&!contact)return;
+ tg('🟢 <b>Новая заявка с сайта ОПОРА</b>\n<b>Имя:</b> '+esc(name||'—')+'\n<b>Контакт:</b> '+esc(contact||'—')+'\n'+(company?'<b>Компания:</b> '+esc(company)+'\n':'')+(need?'<b>Задача:</b> '+esc(need)+'\n':'')+'\n<b>Страница:</b> '+esc(location.href)+'\n<b>Источник:</b> '+esc(document.referrer||'—'));
+},true);
+
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+ var h=a.getAttribute('href')||'';var ch='';
+ if(h.indexOf('tel:')===0)ch='📞 Клик по телефону';
+ else if(h.indexOf('t.me/')>-1)ch='✈️ Клик по Telegram';
+ if(ch)tg('<b>'+ch+'</b>\nСтраница: '+esc(location.href));
+},true);
 })();
 </script>
 </body>
