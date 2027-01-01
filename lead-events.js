@@ -1,1 +1,12 @@
-window.dataLayer=window.dataLayer||[];document.addEventListener("click",function(e){const a=e.target.closest("a");if(!a)return;const h=a.getAttribute("href")||"";let channel="";if(h.startsWith("tel:"))channel="phone";else if(h.includes("t.me/"))channel="telegram";if(channel)window.dataLayer.push({event:"lead_click",lead_channel:channel,lead_page:location.pathname});});
+window.dataLayer = window.dataLayer || [];
+window.trackOpora = function(event, channel) {
+  window.dataLayer.push({event, lead_channel: channel, lead_page: location.pathname});
+  if (typeof window.ym === 'function') window.ym(116323064, 'reachGoal', event === 'lead_success' ? 'lead_success' : 'lead_' + channel);
+};
+document.addEventListener('click', function(e) {
+  const a = e.target.closest('a');
+  if (!a) return;
+  const href = a.getAttribute('href') || '';
+  if (href.startsWith('tel:')) window.trackOpora('lead_click','phone');
+  if (href.startsWith('https://t.me/')) window.trackOpora('lead_click','telegram');
+});
