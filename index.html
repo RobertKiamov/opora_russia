@@ -315,7 +315,7 @@ footer .logo{color:var(--ink)}footer .logo i{background:var(--ink)}
 <p style="margin:10px 0 0;color:rgba(255,255,255,.76);max-width:38em">Заполните короткую форму. Заявка сразу поступит в CRM ОПОРЫ — мы свяжемся с вами по указанному контакту.</p>
 <form class="lead-form" id="oporaLeadForm">
 <div class="lead-field"><label for="leadName">Ваше имя *</label><input id="leadName" name="name" autocomplete="name" placeholder="Как к вам обращаться" maxlength="120" required></div>
-<div class="lead-field"><label for="leadContact">Телефон или Telegram *</label><input id="leadContact" name="contact" autocomplete="tel" placeholder="+7… или @username" maxlength="160" required></div>
+<div class="lead-field"><label for="leadContact">Телефон или Telegram *</label><input minlength="5" id="leadContact" name="contact" autocomplete="tel" placeholder="+7… или @username" maxlength="160" required></div>
 <div class="lead-field full"><label for="leadCompany">Компания</label><input id="leadCompany" name="company" autocomplete="organization" placeholder="Название компании (необязательно)" maxlength="180"></div>
 <div class="lead-field full"><label for="leadNeed">Что хотите улучшить?</label><textarea id="leadNeed" name="need" placeholder="Например: контроль заказов, склад, продажи, финансы…" maxlength="2000"></textarea></div>
 <label class="lead-consent"><input type="checkbox" id="leadConsent" required><span>Согласен(на) на обработку персональных данных для ответа на заявку и подготовки бесплатного демо.</span></label>
@@ -353,9 +353,9 @@ if(leadForm){
   if(!payload.name||!payload.contact){leadStatus.textContent='Заполните имя и контакт для связи.';leadStatus.className='lead-status error';return}
   leadSubmit.disabled=true;leadSubmit.textContent='Отправляем…';leadStatus.textContent='';leadStatus.className='lead-status';
   try{
-   const response=await fetch('https://gryzkiomxzteryaroizy.supabase.co/functions/v1/create-site-lead',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)});
+   const response=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
    let result={};try{result=await response.json()}catch(_){ }
-   if(!response.ok||result.ok===false)throw new Error(result.message||'Сервер не принял заявку. Попробуйте ещё раз или напишите в Telegram.');
+   if(!response.ok||result.ok!==true)throw new Error(result.message||'Сервер не принял заявку. Попробуйте ещё раз или напишите в Telegram.');
    leadForm.reset();leadStatus.textContent='Заявка отправлена. Спасибо! Мы свяжемся с вами по указанному контакту.';leadStatus.className='lead-status success';
    window.trackOpora?.('lead_success','form');
   }catch(err){leadStatus.textContent=err.message||'Не удалось отправить заявку. Попробуйте ещё раз или напишите в Telegram.';leadStatus.className='lead-status error'}
