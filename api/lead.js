@@ -1,19 +1,43 @@
 const crmUrl = 'https://gryzkiomxzteryaroizy.supabase.co/functions/v1/create-site-lead';
 
-async function post(url, payload, type) {
-  const response = await fetch(url, {
+async function notifyOwner(data) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chat) return false;
+
+  const text = [
+    'ОПОРА · Заявка с сайта',
+    'Имя: ' + data.name,
+    'Связаться: ' + data.contact,
+    data.company && 'Компания: ' + data.company,
+    data.need && 'Задача: ' + data.need,
+    data.websitePage && 'Страница: ' + data.websitePage
+  ].filter(Boolean).join('\n');
+  const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
     method: 'POST',
-    headers: {'Content-Type': type},
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(7000)
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({chat_id: chat, text, link_preview_options: {is_disabled:true}}),
+    signal: AbortSignal.timeout(8500)
   });
+  const result = await response.json();
+  return response.ok && result.ok === true && String(result.result?.chat?.id) === chat;
+}
+
+async function saveLead(data) {
+  const response = await fetch(crmUrl, {
+    method: 'POST',
+    headers: {'Content-Type':'text/plain;charset=UTF-8'},
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(6500)
+  });
+  if (!response.ok) return false;
   const result = await response.json().catch(() => null);
-  return response.ok && (type === 'application/json' ? result?.ok === true : result?.ok !== false);
+  return result?.ok !== false;
 }
 
 module.exports = async function lead(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const fail = status => res.status(status).json({ok:false});
+  const fail = (status, message) => res.status(status).json({ok:false, message});
   if (req.method !== 'POST') return fail(405);
   if (req.headers.origin && req.headers.origin !== 'https://' + req.headers.host) return fail(403);
   let input;
@@ -27,17 +51,14 @@ module.exports = async function lead(req, res) {
     need:field('need',2000), consent:true, websitePage:field('websitePage',500),
     websiteReferrer:field('websiteReferrer',500)
   };
-  if (!data.name || data.contact.length < 5) return fail(400);
-  const bot = process.env.TELEGRAM_BOT_TOKEN;
-  const chat = process.env.TELEGRAM_CHAT_ID;
-  const text = ['ОПОРА · Заявка на демо', data.name, data.contact, data.company, data.need].filter(Boolean).join('\n');
-  const [crm, telegram] = await Promise.allSettled([
-    post(crmUrl,data,'text/plain;charset=UTF-8'),
-    bot && chat ? post('https://api.telegram.org/bot'+bot+'/sendMessage',
-      {chat_id:chat, text, link_preview_options:{is_disabled:true}},'application/json') : false
-  ]);
-  if (!telegram.value) console.warn('Telegram delivery unavailable');
+  if (!data.name || data.contact.length < 5) return fail(400,'Проверьте имя и контакт.');
+  const [telegram, crm] = await Promise.allSettled([notifyOwner(data),saveLead(data)]);
   if (!crm.value) console.warn('CRM delivery unavailable');
-  if (!crm.value && !telegram.value) return fail(502);
-  return res.status(200).json({ok:true});
+  if (!telegram.value) {
+    console.warn('Telegram delivery unconfirmed');
+    return fail(502, crm.value
+      ? 'Заявка сохранена в CRM. Для прямой связи напишите в Telegram.'
+      : 'Не удалось подтвердить отправку. Позвоните или напишите в Telegram.');
+  }
+  return res.status(200).json({ok:true, telegram:true});
 };
