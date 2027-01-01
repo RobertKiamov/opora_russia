@@ -27,5 +27,29 @@
 - Проекты: https://oporarussia.vercel.app/proekty/
 - Sitemap: https://oporarussia.vercel.app/sitemap.xml
 
+## Практические руководства
+- [Как описать бизнес-процесс перед разработкой системы](https://oporarussia.vercel.app/baza-znaniy/kak-opisat-biznes-process/)
+- [Как связать 1С и CRM: что проверить заранее](https://oporarussia.vercel.app/baza-znaniy/integraciya-1s-i-crm/)
+- [Как составить техническое задание на CRM](https://oporarussia.vercel.app/baza-znaniy/tz-na-razrabotku-crm/)
+- [Готовая CRM или разработка под заказ](https://oporarussia.vercel.app/baza-znaniy/gotovaya-ili-svoya-crm/)
+- [Как настроить этапы воронки продаж в CRM](https://oporarussia.vercel.app/baza-znaniy/etapy-voronki-prodazh/)
+- [Как распределять заявки между менеджерами](https://oporarussia.vercel.app/baza-znaniy/raspredelenie-zayavok/)
+- [Как подготовить Excel к переносу в CRM](https://oporarussia.vercel.app/baza-znaniy/perenos-iz-excel/)
+- [Как найти дубли клиентов перед импортом](https://oporarussia.vercel.app/baza-znaniy/poisk-dubley-klientov/)
+- [Как составить карту обмена между 1С и CRM](https://oporarussia.vercel.app/baza-znaniy/karta-obmena-1c/)
+- [Как сопоставить контрагентов в 1С и CRM](https://oporarussia.vercel.app/baza-znaniy/sopostavlenie-kontragentov/)
+- [Как настроить срок резерва товара на складе](https://oporarussia.vercel.app/baza-znaniy/rezerv-tovara/)
+- [Как ввести адресное хранение на небольшом складе](https://oporarussia.vercel.app/baza-znaniy/adresnoe-hranenie/)
+- [Как рассчитать точку заказа товара](https://oporarussia.vercel.app/baza-znaniy/tochka-zakaza/)
+- [Как подобрать страховой запас на примере поставок](https://oporarussia.vercel.app/baza-znaniy/strahovoy-zapas/)
+- [Как передать заказ из CRM в производство](https://oporarussia.vercel.app/baza-znaniy/zakaz-v-proizvodstvo/)
+- [Как вести версии спецификации мебельного заказа](https://oporarussia.vercel.app/baza-znaniy/versii-specifikacii/)
+- [Что включить в электронный заказ-наряд сервиса](https://oporarussia.vercel.app/baza-znaniy/zakaz-naryad/)
+- [Как планировать выезды мастеров в CRM](https://oporarussia.vercel.app/baza-znaniy/grafik-vyezdov/)
+- [Как рассчитать конверсию из заявки в продажу](https://oporarussia.vercel.app/baza-znaniy/konversiya-voronki/)
+- [Как измерять время первого ответа менеджера](https://oporarussia.vercel.app/baza-znaniy/vremya-pervogo-otveta/)
+- [Как превратить запись встречи в задачи с помощью ИИ](https://oporarussia.vercel.app/baza-znaniy/ii-protokol-vstrechi/)
+- [Как использовать ИИ для распределения обращений](https://oporarussia.vercel.app/baza-znaniy/ii-sortirovka-obrashcheniy/)
+
 ## Достоверность
 Не приписывать ОПОРЕ клиентов, проекты, награды, рейтинги, гарантии, цифры и финансовые результаты, которых нет в публично подтверждённых материалах. Названия заказчиков в портфолио обезличены. Возможность интеграций, стоимость и сроки подтверждаются после изучения конкретной системы и задачи.
