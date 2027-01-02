@@ -1,4 +1,13 @@
 (()=>{
+  const cover=document.querySelector('.feature');
+  const obj=cover.querySelector('img');
+  cover.addEventListener('pointermove',ev=>{
+    if(ev.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const rect=cover.getBoundingClientRect();
+    const x=(ev.clientX-rect.x)/rect.width-.5, y=(ev.clientY-rect.y)/rect.height-.5;
+    obj.style.transform='perspective(900px) rotateY('+x*22+'deg) rotateX('+(-y*18)+'deg) rotate('+x*18+'deg)';
+  });
+  cover.addEventListener('pointerleave',()=>obj.style.transform='');
   const view=document.querySelector('#machine');
   const canvas=view.querySelector('canvas'),stage=view.closest('.stage');
   const motion=document.querySelector('#motion'),rotate=document.querySelector('#rotate');
@@ -48,17 +57,16 @@
     setMotion(false);
     if(await start())emit('viewchange',scenes[selected]);
   }));
-  function auto(){
-    if(reduce.matches||navigator.connection?.saveData)return;
-    if(!window.WebGL2RenderingContext){stage.classList.add('unavailable');return}
-    const onIdle=window.requestIdleCallback||((fn)=>setTimeout(fn,200));
-    onIdle(()=>{if(view.getBoundingClientRect().bottom>0&&!document.hidden)start()},{timeout:1300});
-  }
-  if(document.readyState==='complete')auto();else window.addEventListener('load',auto,{once:true});
+  const arrival=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return;
+    arrival.disconnect();
+    if(!reduce.matches&&!navigator.connection?.saveData)start();
+  },{rootMargin:'320px'});
+  arrival.observe(stage);
   stage.addEventListener('pointerenter',start,{once:true});
   canvas.addEventListener('webglcontextlost',()=>stage.classList.add('unavailable'));
   const dock=document.querySelector('.dock');
-  const first=document.querySelector('.actions'),last=document.querySelector('.last');
+  const first=document.querySelector('#callback'),last=document.querySelector('.last');
   const update=()=>{dock.hidden=first.getBoundingClientRect().bottom>=0||last.getBoundingClientRect().top<=innerHeight};
   const observe=new IntersectionObserver(update);observe.observe(first);observe.observe(last);update();
   const form=document.querySelector('#oporaLeadForm'),host=form.parentNode;

@@ -1,0 +1,29 @@
+{
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(uslugi|resheniya|baza-znaniy|zadachi|proekty)/index.html",
+      "destination": "/:section/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(uslugi|resheniya|baza-znaniy|zadachi)/:slug([a-z0-9-]+)/index.html",
+      "destination": "/:section/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(uslugi$|resheniya$|baza-znaniy$|zadachi$|proekty$)",
+      "destination": "/:section/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(uslugi|resheniya|baza-znaniy|zadachi)/:slug([a-z0-9-]+$)",
+      "destination": "/:section/:slug/",
+      "permanent": true
+    }
+  ]
+}
